@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support ticket data · Milestone 2</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f6f5;color:#162f33;font:16px/1.5 system-ui,sans-serif;margin:auto;padding:4vw;max-width:1160px}
+h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.045em;margin:10px 0}h2{font-size:19px;margin:0 0 16px}
+small,dt{color:#486765}header>small{letter-spacing:.12em;color:#136b58;font-weight:bold}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0}button{background:white;border:1px solid #c4d8d2;font:inherit;
+color:#204840;padding:.45rem 1rem;border-radius:30px;cursor:pointer}button[aria-pressed=true]{background:#135c50;color:white}
+section,article,dl{padding:22px;border:1px solid #d6e4df;border-radius:16px;background:white;margin:0}
+#charts,.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:16px}
+.metrics{grid-template-columns:repeat(4,1fr)}dd{font-size:30px;font-weight:700;margin:0}
+.row{margin:8px 0;font-size:.92rem}.row div{display:flex;justify-content:space-between;gap:5px}
+.row i{display:block;background:#167760;height:6px;border-radius:8px;margin-top:4px}
+article:nth-child(even) i{background:#4568a1}section{overflow:auto}table{width:100%;border-collapse:collapse}
+th,td{text-align:right;border-bottom:1px solid #e1ebe7;padding:8px}th:first-child{text-align:left}thead th{color:#47716b}
+aside{background:#dff1e9;border-radius:14px;padding:18px;margin-top:16px}p{max-width:82ch}#note{color:#40625e}
+@media(max-width:720px){#charts{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}dl{padding:12px}th,td{padding:5px}table{font-size:13px}}
+</style>
+<header><small>SUPPORT DESK / DATA REVIEW</small><h1>What’s in the ticket dataset?</h1>
+<p>Each fictional issue has two reports. Choose a split to inspect the labels and the length of the model input.</p></header>
+<nav aria-label="Dataset split"></nav><main aria-live="polite"><div class="metrics"></div><div id="charts"></div></main>
+<section><h2>Category counts across splits</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>split</th>
+      <th>train</th>
+      <th>validation</th>
+      <th>test</th>
+      <th>total</th>
+    </tr>
+    <tr>
+      <th>category</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Account / Authentication</th>
+      <td>28</td>
+      <td>6</td>
+      <td>6</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <th>Application Performance</th>
+      <td>28</td>
+      <td>6</td>
+      <td>6</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <th>Data / Reporting Issue</th>
+      <td>28</td>
+      <td>6</td>
+      <td>6</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <th>Feature Request</th>
+      <td>28</td>
+      <td>6</td>
+      <td>6</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <th>General Inquiry</th>
+      <td>28</td>
+      <td>6</td>
+      <td>6</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <th>Other</th>
+      <td>28</td>
+      <td>6</td>
+      <td>6</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <th>Payment / Billing</th>
+      <td>28</td>
+      <td>6</td>
+      <td>6</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <th>Technical Issue</th>
+      <td>28</td>
+      <td>6</td>
+      <td>6</td>
+      <td>40</td>
+    </tr>
+  </tbody>
+</table></section>
+<aside><b>How to interpret the numbers</b><br>The category balance is intentional. These counts describe synthetic examples and cannot estimate production demand.
+A blank priority means the agent should ask for context. Historical records, 50 evaluation prompts and the optional 2016-row training expansion are excluded from these charts.</aside>
+<p id="note">The expansion includes the original training records. Compare against the base training set before deciding whether the variations help. Rare classes have very few independent examples.</p>
+<script>
+const data=[{"name": "all", "tickets": 320, "groups": 160, "sentiment": {"Neutral": 203, "Negative": 77, "Positive": 40}, "priority": {"Low": 124, "Medium": 114, "High": 60, "Critical": 12, "Clarify first": 10}, "team": {"Customer Support": 98, "Product / Business Team": 50, "Backend Development": 44, "Frontend Development": 40, "Finance / Billing Support": 40, "Database Team": 30, "Infrastructure / DevOps": 18}, "category": {"General Inquiry": 40, "Other": 40, "Account / Authentication": 40, "Payment / Billing": 40, "Data / Reporting Issue": 40, "Feature Request": 40, "Application Performance": 40, "Technical Issue": 40}, "words": {"min": 7, "median": 13.0, "p95": 18.0, "max": 20}}, {"name": "train", "tickets": 224, "groups": 112, "sentiment": {"Neutral": 145, "Negative": 50, "Positive": 29}, "priority": {"Low": 86, "Medium": 82, "High": 44, "Critical": 6, "Clarify first": 6}, "team": {"Customer Support": 68, "Product / Business Team": 36, "Backend Development": 30, "Finance / Billing Support": 28, "Frontend Development": 26, "Database Team": 22, "Infrastructure / DevOps": 14}, "category": {"Account / Authentication": 28, "Payment / Billing": 28, "Data / Reporting Issue": 28, "Feature Request": 28, "Other": 28, "General Inquiry": 28, "Technical Issue": 28, "Application Performance": 28}, "words": {"min": 7, "median": 12.5, "p95": 18.0, "max": 20}}, {"name": "validation", "tickets": 48, "groups": 24, "sentiment": {"Neutral": 31, "Negative": 12, "Positive": 5}, "priority": {"Low": 18, "Medium": 18, "High": 8, "Clarify first": 2, "Critical": 2}, "team": {"Customer Support": 18, "Backend Development": 8, "Finance / Billing Support": 6, "Frontend Development": 6, "Product / Business Team": 6, "Database Team": 2, "Infrastructure / DevOps": 2}, "category": {"General Inquiry": 6, "Other": 6, "Account / Authentication": 6, "Payment / Billing": 6, "Data / Reporting Issue": 6, "Application Performance": 6, "Feature Request": 6, "Technical Issue": 6}, "words": {"min": 8, "median": 13.0, "p95": 18.0, "max": 19}}, {"name": "test", "tickets": 48, "groups": 24, "sentiment": {"Neutral": 27, "Negative": 15, "Positive": 6}, "priority": {"Low": 20, "Medium": 14, "High": 8, "Critical": 4, "Clarify first": 2}, "team": {"Customer Support": 12, "Frontend Development": 8, "Product / Business Team": 8, "Database Team": 6, "Finance / Billing Support": 6, "Backend Development": 6, "Infrastructure / DevOps": 2}, "category": {"General Inquiry": 6, "Application Performance": 6, "Data / Reporting Issue": 6, "Technical Issue": 6, "Payment / Billing": 6, "Account / Authentication": 6, "Feature Request": 6, "Other": 6}, "words": {"min": 8, "median": 14.5, "p95": 18.0, "max": 20}}];
+function show(item){
+ document.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.key===item.name)));
+ document.querySelector(".metrics").innerHTML=[["Tickets",item.tickets],["Issue groups",item.groups],["Median words",item.words.median],["95th percentile",item.words.p95]]
+ .map(([k,v])=>'<dl><dt>'+k+'</dt><dd>'+v+'</dd></dl>').join("");
+ const area=document.querySelector("#charts");area.replaceChildren();
+ for(const key of ["category","sentiment","team","priority"]){
+  const box=document.createElement("article");const title=document.createElement("h2");
+  title.textContent=key.charAt(0).toUpperCase()+key.slice(1);box.append(title);
+  for(const [label,n] of Object.entries(item[key])){
+   const row=document.createElement("div");row.className="row";
+   row.innerHTML="<div><span></span><b></b></div><i></i>";
+   row.querySelector("span").textContent=label;
+   row.querySelector("b").textContent=n+" · "+(100*n/item.tickets).toFixed(1)+"%";
+   row.querySelector("i").style.width=(100*n/item.tickets)+"%";box.append(row);
+  }area.append(box);
+ }
+}
+for(const item of data){const button=document.createElement("button");button.dataset.key=item.name;
+ button.textContent=item.name==="all"?"All tickets":item.name[0].toUpperCase()+item.name.slice(1);
+ button.onclick=()=>show(item);document.querySelector("nav").append(button)}
+show(data[0]);
+</script></html>

@@ -1,0 +1,590 @@
+{
+  "queries_with_target": 33,
+  "hit_at_5": 33,
+  "action_and_source_correct": 46,
+  "suggestions": 25,
+  "incorrect_suggestions": 0,
+  "cases": [
+    {
+      "id": "C01",
+      "gold": "H01",
+      "ids": [
+        "H01",
+        "H11",
+        "H02"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H01",
+      "correct": true
+    },
+    {
+      "id": "C02",
+      "gold": "H02",
+      "ids": [
+        "H02",
+        "H10",
+        "H01"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H02",
+      "correct": true
+    },
+    {
+      "id": "C03",
+      "gold": "H03",
+      "ids": [
+        "H03",
+        "H14",
+        "H18"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H03",
+      "correct": true
+    },
+    {
+      "id": "C04",
+      "gold": "H04",
+      "ids": [
+        "H04",
+        "H17",
+        "H07"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H04",
+      "correct": true
+    },
+    {
+      "id": "C05",
+      "gold": "H05",
+      "ids": [
+        "H05",
+        "H04",
+        "H22"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H05",
+      "correct": true
+    },
+    {
+      "id": "C06",
+      "gold": "H06",
+      "ids": [
+        "H06",
+        "H20",
+        "H18"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H06",
+      "correct": true
+    },
+    {
+      "id": "C07",
+      "gold": "H07",
+      "ids": [
+        "H07"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H07",
+      "correct": true
+    },
+    {
+      "id": "C08",
+      "gold": "H08",
+      "ids": [
+        "H08",
+        "H16",
+        "H13"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H08",
+      "correct": true
+    },
+    {
+      "id": "C09",
+      "gold": "H09",
+      "ids": [
+        "H09",
+        "H05",
+        "H17"
+      ],
+      "expected": "recommend",
+      "action": "abstain",
+      "source": "",
+      "correct": false
+    },
+    {
+      "id": "C10",
+      "gold": "H10",
+      "ids": [
+        "H10",
+        "H02",
+        "H22"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H10",
+      "correct": true
+    },
+    {
+      "id": "C11",
+      "gold": "H11",
+      "ids": [
+        "H11"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H11",
+      "correct": true
+    },
+    {
+      "id": "C12",
+      "gold": "H12",
+      "ids": [
+        "H12",
+        "H16"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H12",
+      "correct": true
+    },
+    {
+      "id": "C13",
+      "gold": "H13",
+      "ids": [
+        "H13",
+        "H19",
+        "H06"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H13",
+      "correct": true
+    },
+    {
+      "id": "C14",
+      "gold": "H14",
+      "ids": [
+        "H14",
+        "H08",
+        "H03"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H14",
+      "correct": true
+    },
+    {
+      "id": "C15",
+      "gold": "H15",
+      "ids": [
+        "H15",
+        "H21"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H15",
+      "correct": true
+    },
+    {
+      "id": "C16",
+      "gold": "H16",
+      "ids": [
+        "H16",
+        "H08",
+        "H12"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H16",
+      "correct": true
+    },
+    {
+      "id": "C17",
+      "gold": "H17",
+      "ids": [
+        "H17",
+        "H21",
+        "H14"
+      ],
+      "expected": "recommend",
+      "action": "abstain",
+      "source": "",
+      "correct": false
+    },
+    {
+      "id": "C18",
+      "gold": "H18",
+      "ids": [
+        "H18",
+        "H22",
+        "H14"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H18",
+      "correct": true
+    },
+    {
+      "id": "C19",
+      "gold": "H19",
+      "ids": [
+        "H19",
+        "H13",
+        "H01"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H19",
+      "correct": true
+    },
+    {
+      "id": "C20",
+      "gold": "H20",
+      "ids": [
+        "H20",
+        "H06"
+      ],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C21",
+      "gold": "H21",
+      "ids": [
+        "H21",
+        "H07",
+        "H22"
+      ],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C22",
+      "gold": "H22",
+      "ids": [
+        "H22",
+        "H08",
+        "H10"
+      ],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C23",
+      "gold": "",
+      "ids": [],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C24",
+      "gold": "",
+      "ids": [],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C25",
+      "gold": "",
+      "ids": [],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C26",
+      "gold": "",
+      "ids": [],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C27",
+      "gold": "",
+      "ids": [],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C28",
+      "gold": "H01",
+      "ids": [
+        "H01",
+        "H13",
+        "H02"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H01",
+      "correct": true
+    },
+    {
+      "id": "C29",
+      "gold": "H06",
+      "ids": [
+        "H06",
+        "H20",
+        "H18"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H06",
+      "correct": true
+    },
+    {
+      "id": "C30",
+      "gold": "",
+      "ids": [],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C31",
+      "gold": "H07",
+      "ids": [
+        "H07",
+        "H10"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H07",
+      "correct": true
+    },
+    {
+      "id": "C32",
+      "gold": "H02",
+      "ids": [
+        "H02",
+        "H10",
+        "H01"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H02",
+      "correct": true
+    },
+    {
+      "id": "C33",
+      "gold": "H17",
+      "ids": [
+        "H17",
+        "H09",
+        "H21"
+      ],
+      "expected": "recommend",
+      "action": "abstain",
+      "source": "",
+      "correct": false
+    },
+    {
+      "id": "C34",
+      "gold": "H21",
+      "ids": [
+        "H21",
+        "H14",
+        "H11"
+      ],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C35",
+      "gold": "H03",
+      "ids": [
+        "H03",
+        "H14",
+        "H01"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H03",
+      "correct": true
+    },
+    {
+      "id": "C36",
+      "gold": "",
+      "ids": [],
+      "expected": "clarify",
+      "action": "clarify",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C37",
+      "gold": "",
+      "ids": [],
+      "expected": "clarify",
+      "action": "clarify",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C38",
+      "gold": "",
+      "ids": [],
+      "expected": "clarify",
+      "action": "clarify",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C39",
+      "gold": "",
+      "ids": [
+        "H11"
+      ],
+      "expected": "clarify",
+      "action": "abstain",
+      "source": "",
+      "correct": false
+    },
+    {
+      "id": "C40",
+      "gold": "",
+      "ids": [],
+      "expected": "clarify",
+      "action": "clarify",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C41",
+      "gold": "",
+      "ids": [],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C42",
+      "gold": "",
+      "ids": [],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C43",
+      "gold": "",
+      "ids": [
+        "H10"
+      ],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C44",
+      "gold": "",
+      "ids": [
+        "H17",
+        "H04",
+        "H09"
+      ],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C45",
+      "gold": "",
+      "ids": [],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C46",
+      "gold": "",
+      "ids": [],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    },
+    {
+      "id": "C47",
+      "gold": "H04",
+      "ids": [
+        "H04",
+        "H17",
+        "H09"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H04",
+      "correct": true
+    },
+    {
+      "id": "C48",
+      "gold": "H01",
+      "ids": [
+        "H01",
+        "H02",
+        "H13"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H01",
+      "correct": true
+    },
+    {
+      "id": "C49",
+      "gold": "H03",
+      "ids": [
+        "H03",
+        "H14",
+        "H18"
+      ],
+      "expected": "recommend",
+      "action": "recommend",
+      "source": "H03",
+      "correct": true
+    },
+    {
+      "id": "C50",
+      "gold": "H20",
+      "ids": [
+        "H20",
+        "H06"
+      ],
+      "expected": "abstain",
+      "action": "abstain",
+      "source": "",
+      "correct": true
+    }
+  ]
+}

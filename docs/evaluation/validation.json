@@ -1,0 +1,953 @@
+{
+  "model_category": {
+    "n": 48,
+    "correct": 30,
+    "accuracy": 0.625,
+    "macro_f1": 0.6302350427350427,
+    "labels": [
+      "Account / Authentication",
+      "Application Performance",
+      "Data / Reporting Issue",
+      "Feature Request",
+      "General Inquiry",
+      "Other",
+      "Payment / Billing",
+      "Technical Issue"
+    ],
+    "matrix": [
+      [
+        4,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        5,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        4,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        3
+      ]
+    ],
+    "per_class": {
+      "Account / Authentication": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 6.0
+      },
+      "Application Performance": {
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8333333333333334,
+        "support": 6.0
+      },
+      "Data / Reporting Issue": {
+        "precision": 0.7142857142857143,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.7692307692307693,
+        "support": 6.0
+      },
+      "Feature Request": {
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.4444444444444444,
+        "support": 6.0
+      },
+      "General Inquiry": {
+        "precision": 0.42857142857142855,
+        "recall": 0.5,
+        "f1-score": 0.46153846153846156,
+        "support": 6.0
+      },
+      "Other": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6666666666666666,
+        "support": 6.0
+      },
+      "Payment / Billing": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6666666666666666,
+        "support": 6.0
+      },
+      "Technical Issue": {
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1-score": 0.4,
+        "support": 6.0
+      },
+      "accuracy": 0.625,
+      "macro avg": {
+        "precision": 0.6636904761904762,
+        "recall": 0.625,
+        "f1-score": 0.6302350427350427,
+        "support": 48.0
+      },
+      "weighted avg": {
+        "precision": 0.6636904761904762,
+        "recall": 0.625,
+        "f1-score": 0.6302350427350427,
+        "support": 48.0
+      }
+    }
+  },
+  "category": {
+    "n": 48,
+    "correct": 34,
+    "accuracy": 0.7083333333333334,
+    "macro_f1": 0.7187937062937062,
+    "labels": [
+      "Account / Authentication",
+      "Application Performance",
+      "Data / Reporting Issue",
+      "Feature Request",
+      "General Inquiry",
+      "Other",
+      "Payment / Billing",
+      "Technical Issue"
+    ],
+    "matrix": [
+      [
+        4,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        4,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        4,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        3
+      ]
+    ],
+    "per_class": {
+      "Account / Authentication": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 6.0
+      },
+      "Application Performance": {
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8333333333333334,
+        "support": 6.0
+      },
+      "Data / Reporting Issue": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.8,
+        "support": 6.0
+      },
+      "Feature Request": {
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1-score": 0.9230769230769231,
+        "support": 6.0
+      },
+      "General Inquiry": {
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.5714285714285714,
+        "support": 6.0
+      },
+      "Other": {
+        "precision": 0.8,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.7272727272727273,
+        "support": 6.0
+      },
+      "Payment / Billing": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6666666666666666,
+        "support": 6.0
+      },
+      "Technical Issue": {
+        "precision": 0.375,
+        "recall": 0.5,
+        "f1-score": 0.42857142857142855,
+        "support": 6.0
+      },
+      "accuracy": 0.7083333333333334,
+      "macro avg": {
+        "precision": 0.7540178571428572,
+        "recall": 0.7083333333333333,
+        "f1-score": 0.7187937062937062,
+        "support": 48.0
+      },
+      "weighted avg": {
+        "precision": 0.7540178571428572,
+        "recall": 0.7083333333333334,
+        "f1-score": 0.7187937062937063,
+        "support": 48.0
+      }
+    }
+  },
+  "sentiment": {
+    "n": 48,
+    "correct": 40,
+    "accuracy": 0.8333333333333334,
+    "macro_f1": 0.7817515817515818,
+    "labels": [
+      "Negative",
+      "Neutral",
+      "Positive"
+    ],
+    "matrix": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        3,
+        24,
+        4
+      ],
+      [
+        1,
+        0,
+        4
+      ]
+    ],
+    "per_class": {
+      "Negative": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1-score": 0.8571428571428571,
+        "support": 12.0
+      },
+      "Neutral": {
+        "precision": 1.0,
+        "recall": 0.7741935483870968,
+        "f1-score": 0.8727272727272727,
+        "support": 31.0
+      },
+      "Positive": {
+        "precision": 0.5,
+        "recall": 0.8,
+        "f1-score": 0.6153846153846154,
+        "support": 5.0
+      },
+      "accuracy": 0.8333333333333334,
+      "macro avg": {
+        "precision": 0.75,
+        "recall": 0.8580645161290322,
+        "f1-score": 0.7817515817515818,
+        "support": 48.0
+      },
+      "weighted avg": {
+        "precision": 0.8854166666666666,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8420246420246421,
+        "support": 48.0
+      }
+    }
+  },
+  "priority": {
+    "n": 48,
+    "correct": 39,
+    "accuracy": 0.8125,
+    "macro_f1": 0.7077777777777777,
+    "labels": [
+      "Clarify",
+      "Critical",
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "matrix": [
+      [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        15,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        16
+      ]
+    ],
+    "per_class": {
+      "Clarify": {
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1-score": 0.4,
+        "support": 2.0
+      },
+      "Critical": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "High": {
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1-score": 0.75,
+        "support": 8.0
+      },
+      "Low": {
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8333333333333334,
+        "support": 18.0
+      },
+      "Medium": {
+        "precision": 0.8888888888888888,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8888888888888888,
+        "support": 18.0
+      },
+      "accuracy": 0.8125,
+      "macro avg": {
+        "precision": 0.7611111111111111,
+        "recall": 0.6944444444444444,
+        "f1-score": 0.7077777777777777,
+        "support": 48.0
+      },
+      "weighted avg": {
+        "precision": 0.8263888888888888,
+        "recall": 0.8125,
+        "f1-score": 0.8152777777777778,
+        "support": 48.0
+      }
+    }
+  },
+  "team": {
+    "n": 48,
+    "correct": 33,
+    "accuracy": 0.6875,
+    "macro_f1": 0.543432757718472,
+    "labels": [
+      "Backend Development",
+      "Customer Support",
+      "Database Team",
+      "Finance / Billing Support",
+      "Frontend Development",
+      "Infrastructure / DevOps",
+      "Product / Business Team"
+    ],
+    "matrix": [
+      [
+        6,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        15,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        4,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ]
+    ],
+    "per_class": {
+      "Backend Development": {
+        "precision": 0.46153846153846156,
+        "recall": 0.75,
+        "f1-score": 0.5714285714285714,
+        "support": 8.0
+      },
+      "Customer Support": {
+        "precision": 0.8823529411764706,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8571428571428571,
+        "support": 18.0
+      },
+      "Database Team": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "Finance / Billing Support": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6666666666666666,
+        "support": 6.0
+      },
+      "Frontend Development": {
+        "precision": 1.0,
+        "recall": 0.16666666666666666,
+        "f1-score": 0.2857142857142857,
+        "support": 6.0
+      },
+      "Infrastructure / DevOps": {
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1-score": 0.5,
+        "support": 2.0
+      },
+      "Product / Business Team": {
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1-score": 0.9230769230769231,
+        "support": 6.0
+      },
+      "accuracy": 0.6875,
+      "macro avg": {
+        "precision": 0.6239572752177793,
+        "recall": 0.5595238095238095,
+        "f1-score": 0.543432757718472,
+        "support": 48.0
+      },
+      "weighted avg": {
+        "precision": 0.7441149536737773,
+        "recall": 0.6875,
+        "f1-score": 0.6719322344322345,
+        "support": 48.0
+      }
+    }
+  },
+  "errors": [
+    {
+      "id": "S-G04-2",
+      "text": "follow up i'm grateful for the assistance. is there a tutorial for first-time users?",
+      "mistakes": {
+        "category": [
+          "General Inquiry",
+          "Other"
+        ]
+      }
+    },
+    {
+      "id": "S-A05-2",
+      "text": "please review this has been a miserable experience. my second factor is on a device i no longer have.",
+      "mistakes": {
+        "category": [
+          "Account / Authentication",
+          "Application Performance"
+        ],
+        "team": [
+          "Customer Support",
+          "Backend Development"
+        ]
+      }
+    },
+    {
+      "id": "S-B19-1",
+      "text": "payments unavailable all merchants across the service are unable to accept any payments.",
+      "mistakes": {
+        "category": [
+          "Payment / Billing",
+          "Technical Issue"
+        ],
+        "team": [
+          "Finance / Billing Support",
+          "Infrastructure / DevOps"
+        ]
+      }
+    },
+    {
+      "id": "S-D02-1",
+      "text": "incorrect totals our financial report totals are wrong and we cannot close the books.",
+      "mistakes": {
+        "category": [
+          "Data / Reporting Issue",
+          "Technical Issue"
+        ],
+        "sentiment": [
+          "Neutral",
+          "Negative"
+        ],
+        "team": [
+          "Database Team",
+          "Backend Development"
+        ]
+      }
+    },
+    {
+      "id": "S-B19-2",
+      "text": "question this has been a miserable experience. every payment method is failing for every store on the platform.",
+      "mistakes": {
+        "priority": [
+          "Critical",
+          "High"
+        ]
+      }
+    },
+    {
+      "id": "S-O07-2",
+      "text": "support request i am quite upset. our company offers discounted paper and printing supplies.",
+      "mistakes": {
+        "category": [
+          "Other",
+          "Technical Issue"
+        ],
+        "priority": [
+          "Low",
+          "Medium"
+        ],
+        "team": [
+          "Customer Support",
+          "Backend Development"
+        ]
+      }
+    },
+    {
+      "id": "S-F14-1",
+      "text": "team mentions please support tagging team members in comments.",
+      "mistakes": {
+        "sentiment": [
+          "Neutral",
+          "Positive"
+        ]
+      }
+    },
+    {
+      "id": "S-G03-2",
+      "text": "support request where can i edit the shipping location on my profile? i am quite upset.",
+      "mistakes": {
+        "category": [
+          "General Inquiry",
+          "Technical Issue"
+        ],
+        "team": [
+          "Customer Support",
+          "Backend Development"
+        ]
+      }
+    },
+    {
+      "id": "S-A20-2",
+      "text": "question i'm grateful for the assistance. where can i end my other active sessions?",
+      "mistakes": {
+        "category": [
+          "Account / Authentication",
+          "General Inquiry"
+        ]
+      }
+    },
+    {
+      "id": "S-D17-2",
+      "text": "question i am quite upset. the last section of my report disappears in the pdf.",
+      "mistakes": {
+        "team": [
+          "Frontend Development",
+          "Database Team"
+        ]
+      }
+    },
+    {
+      "id": "S-B15-1",
+      "text": "partial credit my refund is smaller than the amount on the return receipt.",
+      "mistakes": {
+        "category": [
+          "Payment / Billing",
+          "General Inquiry"
+        ],
+        "priority": [
+          "Medium",
+          "Low"
+        ],
+        "team": [
+          "Finance / Billing Support",
+          "Customer Support"
+        ]
+      }
+    },
+    {
+      "id": "S-T13-1",
+      "text": "integration unavailable our inventory integration returns a connection error for every warehouse.",
+      "mistakes": {
+        "sentiment": [
+          "Neutral",
+          "Negative"
+        ]
+      }
+    },
+    {
+      "id": "S-D17-1",
+      "text": "truncated report my pdf report omits the final page of results.",
+      "mistakes": {
+        "team": [
+          "Frontend Development",
+          "Database Team"
+        ]
+      }
+    },
+    {
+      "id": "S-D02-2",
+      "text": "please review the accounts team cannot reconcile the month because summed values differ.",
+      "mistakes": {
+        "category": [
+          "Data / Reporting Issue",
+          "Feature Request"
+        ],
+        "sentiment": [
+          "Neutral",
+          "Positive"
+        ],
+        "priority": [
+          "High",
+          "Low"
+        ],
+        "team": [
+          "Database Team",
+          "Product / Business Team"
+        ]
+      }
+    },
+    {
+      "id": "S-T08-2",
+      "text": "support request your team has been so helpful. the checkout page fails to open for buyers across this region.",
+      "mistakes": {
+        "category": [
+          "Technical Issue",
+          "Payment / Billing"
+        ],
+        "sentiment": [
+          "Positive",
+          "Negative"
+        ],
+        "team": [
+          "Backend Development",
+          "Finance / Billing Support"
+        ]
+      }
+    },
+    {
+      "id": "S-O13-2",
+      "text": "support request it happened again with the other one.",
+      "mistakes": {
+        "category": [
+          "Other",
+          "General Inquiry"
+        ],
+        "priority": [
+          "Clarify",
+          "Low"
+        ]
+      }
+    },
+    {
+      "id": "S-P05-2",
+      "text": "question i am quite upset. after an hour this app consumes most of the ram on my laptop.",
+      "mistakes": {
+        "category": [
+          "Application Performance",
+          "Technical Issue"
+        ],
+        "team": [
+          "Frontend Development",
+          "Backend Development"
+        ]
+      }
+    },
+    {
+      "id": "S-O16-2",
+      "text": "help needed i'm grateful for the assistance. which platform does the evening train leave from?",
+      "mistakes": {
+        "priority": [
+          "Low",
+          "Clarify"
+        ]
+      }
+    },
+    {
+      "id": "S-T13-2",
+      "text": "question i am quite upset. all warehouse systems have lost their connection to the inventory service.",
+      "mistakes": {
+        "team": [
+          "Infrastructure / DevOps",
+          "Backend Development"
+        ]
+      }
+    },
+    {
+      "id": "S-F02-2",
+      "text": "request for help can you add excel to the available download formats?",
+      "mistakes": {
+        "sentiment": [
+          "Neutral",
+          "Positive"
+        ]
+      }
+    },
+    {
+      "id": "S-T08-1",
+      "text": "checkout error customers in our region get an error before the payment screen opens.",
+      "mistakes": {
+        "category": [
+          "Technical Issue",
+          "Payment / Billing"
+        ],
+        "sentiment": [
+          "Neutral",
+          "Negative"
+        ],
+        "priority": [
+          "High",
+          "Medium"
+        ],
+        "team": [
+          "Backend Development",
+          "Finance / Billing Support"
+        ]
+      }
+    },
+    {
+      "id": "S-O07-1",
+      "text": "unrelated advertising we supply office stationery at wholesale prices.",
+      "mistakes": {
+        "priority": [
+          "Low",
+          "Clarify"
+        ]
+      }
+    },
+    {
+      "id": "S-T20-1",
+      "text": "file picker the file picker closes before i can select a document.",
+      "mistakes": {
+        "team": [
+          "Frontend Development",
+          "Backend Development"
+        ]
+      }
+    },
+    {
+      "id": "S-G01-1",
+      "text": "support hours when is the support team available?",
+      "mistakes": {
+        "sentiment": [
+          "Neutral",
+          "Positive"
+        ]
+      }
+    },
+    {
+      "id": "S-T20-2",
+      "text": "support request your team has been so helpful. tapping browse immediately dismisses the attachment window.",
+      "mistakes": {
+        "category": [
+          "Technical Issue",
+          "General Inquiry"
+        ],
+        "priority": [
+          "Medium",
+          "High"
+        ],
+        "team": [
+          "Frontend Development",
+          "Customer Support"
+        ]
+      }
+    }
+  ]
+}

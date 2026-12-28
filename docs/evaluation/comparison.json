@@ -1,0 +1,20 @@
+[
+  {
+    "training": "train",
+    "C": 1,
+    "accuracy": 0.6458333333333334,
+    "macro_f1": 0.6478632478632478
+  },
+  {
+    "training": "train",
+    "C": 5,
+    "accuracy": 0.625,
+    "macro_f1": 0.6302350427350427
+  },
+  {
+    "training": "train_augmented",
+    "C": 5,
+    "accuracy": 0.6458333333333334,
+    "macro_f1": 0.6539165695415695
+  }
+]

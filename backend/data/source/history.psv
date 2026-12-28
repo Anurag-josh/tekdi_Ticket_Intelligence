@@ -1,0 +1,23 @@
+id|group|title|description|resolution
+H01|B01|Debit on a declined sale|The bank deducted the full order value but our merchant recorded a failed transaction.|Billing reconciled the order reference against the gateway record and checked the bank reversal status before confirming the outcome.
+H02|B02|Card debited twice|A single order is linked to two completed card charges.|Finance checked both transaction references against the order, confirmed a duplicate settlement and processed it through the duplicate-payment workflow.
+H03|D01|Monthly file fails|Downloading the monthly sales export gives an error.|Support checked the failed export job and the reporting team regenerated the monthly file after validating its date range.
+H04|A01|No login code|The text message required to sign in never reaches my registered mobile.|Support checked delivery status for the registered number and used the approved resend flow. No sign-in code was requested from the user.
+H05|A02|Stale password email|The password recovery email opens an invalid link even though it just arrived.|The user requested a fresh reset email from the official sign-in screen and opened only the latest link.
+H06|P01|Dashboard delay|The main dashboard appears only after a wait of several minutes.|Support recorded the affected time range and passed the slow dashboard trace to backend engineering for investigation.
+H07|G01|Agent timings|I would like to know when a human agent is available.|The agent directed the user to the support schedule in the help centre for their region.
+H08|B09|No proof of purchase|The customer completed payment but the invoice email never arrived.|Billing confirmed payment against the order and reissued the receipt through the verified account.
+H09|A03|Locked out|Repeated unsuccessful login attempts locked the account.|The agent followed the account recovery procedure and verified ownership before restoring access.
+H10|D03|Rows repeated|Some records appear more than once in the CSV file.|The reporting team compared unique record IDs with the source and corrected the export after verifying duplication.
+H11|T01|PDF rejected|The claims portal fails whenever our team attaches a PDF document.|The agent checked the file limits and attached the upload error reference to an engineering case for the claims service.
+H12|G03|Edit shipping details|I need instructions for changing where my parcel is sent.|Support checked whether dispatch had started and referred the customer to the delivery address controls for eligible orders.
+H13|B03|Money still pending|The approved reimbursement is past its expected bank credit date.|Billing checked the refund reference and escalated the overdue credit through the payment provider.
+H14|D04|Sales absent|All branches are missing yesterday's purchases from daily reporting.|The reporting team verified the ingestion job against order records and refreshed the affected reporting period.
+H15|T02|Rotation closes app|Turning the Android device sideways causes the application to exit.|Support captured the app version and crash timestamp and referred the reproducible rotation crash to the mobile team.
+H16|B04|Old invoice location|The old billing address still appears on my invoice.|Billing verified the current account details and followed the invoice correction procedure.
+H17|A04|Corporate login rejected|Our department cannot access the service through SSO.|Support confirmed the affected tenant and passed the identity provider error reference to the access team.
+H18|P02|Client lookup lag|Every sales employee waits a long time for customer search results.|Support recorded sample query timings without customer data and escalated the delayed search endpoint to backend engineering.
+H19|G08|Return deadline|I want to know how long I have to send an item back.|Support checked the product category and pointed the customer to the applicable return policy.
+H20|F01|Night colours|Please offer a night theme in the dashboard.|
+H21|T03|Production outage|The live service is offline for all users.|
+H22|D12|Empty live database|All live customer records appear to be missing.|

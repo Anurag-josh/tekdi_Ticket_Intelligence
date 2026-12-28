@@ -1,0 +1,9 @@
+digraph relay {
+graph [bgcolor="transparent" rankdir=TB nodesep=.36 ranksep=.42 pad=.15]
+node [fontname="DejaVu Sans" shape=box style="rounded,filled" color="#c6d9d8" fontcolor="#163639" fillcolor="#eef6f4" margin=".22,.13"]
+edge [color="#448378" arrowsize=.7 fontname="DejaVu Sans" fontsize=10]
+single [label="Single ticket"]; csv [label="CSV upload"]; api [label="FastAPI validation"]; batch [label="Background job"]; service [label="Shared ticket service" fillcolor="#126754" fontcolor=white]
+ml [label="Classification, sentiment\nand impact"]; history [label="History search\nand source checks"]; sum [label="Routing and summary"]
+save [label="Ticket and analysis transaction" fillcolor="#123a45" fontcolor=white]; agent [label="Agent review and feedback"]; dash [label="Filtered analytics"]
+single -> api; csv -> api; api -> batch; api -> service; batch -> service; service -> {ml history sum}; {ml history sum} -> save; save -> {agent dash};
+}

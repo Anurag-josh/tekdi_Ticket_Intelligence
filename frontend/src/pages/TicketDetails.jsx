@@ -1,0 +1,194 @@
+import React, { useState } from "react";
+import { ArrowLeft, Check, X } from "lucide-react";
+import { Wait, Pill, pct, human, useData } from "../ui.jsx";
+import { send } from "../api/tickets.js";
+
+export default function TicketDetails({ id }) {
+  const path = "/tickets/" + id;
+  const { data: t, error, reload } = useData(path);
+  const [msg, setMsg] = useState("");
+  const [saving, setSaving] = useState(false);
+  if (!t) return <Wait error={error} reload={reload} />;
+  const a = t.analysis;
+  async function change(url, body, method = "PATCH") {
+    setSaving(true);
+    setMsg("");
+    try {
+      await send(path + url, body, method);
+      reload();
+      setMsg("Saved");
+    } catch (err) {
+      setMsg(err.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+  function update(e) {
+    e.preventDefault();
+    const values = Object.fromEntries(new FormData(e.target));
+    change("", values);
+  }
+  return (
+    <>
+      <a className="inline-flex gap-2 items-center mb-5" href="#inbox">
+        <ArrowLeft size={16} /> Inbox
+      </a>
+      <div className="workGrid">
+        <div className="stack">
+          <article className="panel">
+            <div className="between">
+              <Pill text={t.status} />
+              <small>{new Date(t.submitted_at).toLocaleString()}</small>
+            </div>
+            <h2 className="subject">{t.title}</h2>
+            <p className="whitespace-pre-wrap">{t.description}</p>
+            <div className="contact">
+              {t.customer_name} · {t.customer_email}
+              <small>{t.id}</small>
+            </div>
+          </article>
+          {a && (
+            <article className="panel">
+              <h2>Resolution review</h2>
+              {a.fallback && <p className="notice">{a.fallback}</p>}
+              {a.recommendations.map((r) => (
+                <div key={r.source_id}>
+                  <small>
+                    {r.source} · {r.source_id} · {pct(r.score)} similarity
+                  </small>
+                  <p className="evidence">{r.text}</p>
+                  <small>
+                    Historical example only. Verify before applying.
+                  </small>
+                  <div className="actions mt-4">
+                    {["accepted", "rejected"].map((decision, i) => (
+                      <button
+                        className={
+                          a.decision === decision ? "primary" : "secondary"
+                        }
+                        disabled={saving}
+                        key={decision}
+                        onClick={() => change("/feedback", { decision })}
+                      >
+                        {i ? <X size={16} /> : <Check size={16} />}
+                        {a.decision === decision
+                          ? human(decision)
+                          : i
+                            ? "Reject"
+                            : "Accept"}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </article>
+          )}
+          {a && (
+            <article className="panel">
+              <h2>
+                Similar tickets <small>({a.matches.length})</small>
+              </h2>
+              {!a.matches.length && <small>No close matches were found.</small>}
+              {a.matches.map((m) => (
+                <details key={m.id}>
+                  <summary>
+                    {m.title} · {pct(m.score)}
+                    {m.weak ? " · Weak match" : ""}
+                  </summary>
+                  <small>
+                    {m.source} · {m.id} · {m.category} · {human(m.status)}
+                  </small>
+                  <p>{m.resolution || "No recorded resolution."}</p>
+                </details>
+              ))}
+            </article>
+          )}
+        </div>
+        <div className="stack">
+          <article className="panel analysis">
+            <div className="between">
+              <h2>Analysis</h2>
+              <Pill text={t.priority} />
+            </div>
+            {!a ? (
+              <button onClick={() => change("/analyze", {}, "POST")}>
+                Analyse older ticket
+              </button>
+            ) : (
+              <>
+                <p className="excerpt">{a.summary}</p>
+                <dl>
+                  <dt>Category</dt>
+                  <dd>{a.category}</dd>
+                  <dt>Priority</dt>
+                  <dd>{a.priority}</dd>
+                  <dt>Sentiment</dt>
+                  <dd>
+                    {a.sentiment}
+                    {a.mixed ? " · Mixed" : ""}
+                  </dd>
+                  <dt>Primary team</dt>
+                  <dd>{a.team}</dd>
+                  {!!a.secondary_teams.length && (
+                    <>
+                      <dt>Also consider</dt>
+                      <dd>{a.secondary_teams.join(", ")}</dd>
+                    </>
+                  )}
+                </dl>
+                <p>{a.priority_reason}</p>
+                <details>
+                  <summary>How this was decided</summary>
+                  <p>{a.category_reason}</p>
+                  <p>
+                    Text model · {a.model_category} ({pct(a.model_probability)}{" "}
+                    estimated probability)
+                  </p>
+                  <p>Tone score · {a.tone_score} on a −1 to +1 scale</p>
+                  <small>
+                    {a.version} · Classification rules may override the model.
+                  </small>
+                </details>
+              </>
+            )}
+          </article>
+          <form
+            key={t.status + t.resolution}
+            className="panel stack"
+            onSubmit={update}
+          >
+            <h2>Update ticket</h2>
+            <label>
+              Status
+              <select name="status" defaultValue={t.status}>
+                <option value="open">Open</option>
+                <option value="in_progress">In progress</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </label>
+            <label>
+              Actual resolution
+              <textarea
+                rows={3}
+                name="resolution"
+                defaultValue={t.resolution || ""}
+                maxLength={2500}
+                placeholder="Required to resolve. Saved only for resolved tickets."
+              />
+            </label>
+            <small>
+              Only enter verified outcomes without private details. Reopening
+              clears this field.
+            </small>
+            <button className="primary" disabled={saving}>
+              Save status
+            </button>
+            {msg && (
+              <div role={msg === "Saved" ? "status" : "alert"}>{msg}</div>
+            )}
+          </form>
+        </div>
+      </div>
+    </>
+  );
+}

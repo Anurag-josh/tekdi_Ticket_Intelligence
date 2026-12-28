@@ -1,0 +1,51 @@
+case,kind,category,sentiment,priority,expected_match,text,expected_action
+C01,paraphrase,Payment / Billing,Neutral,High,H01,The restaurant never got the order. My balance dropped by ₹780 and the app marked it unsuccessful.,recommend
+C02,paraphrase,Payment / Billing,Negative,High,H02,I am furious. I have one purchase and two successful debits of ₹950 each.,recommend
+C03,paraphrase,Data / Reporting Issue,Neutral,Medium,H03,I receive an error each time I try to save this month's sales numbers as a file.,recommend
+C04,paraphrase,Account / Authentication,Negative,Medium,H04,I am tired of waiting for the sign-in SMS. It has been two hours.,recommend
+C05,paraphrase,Account / Authentication,Neutral,Medium,H05,Even the newest email for resetting my password opens a page saying the link is no longer valid.,recommend
+C06,paraphrase,Application Performance,Neutral,Medium,H06,I timed the main dashboard today. It needs 128 seconds to show anything.,recommend
+C07,paraphrase,General Inquiry,Neutral,Low,H07,Is anyone on the support line during the weekend?,recommend
+C08,paraphrase,Payment / Billing,Neutral,Medium,H08,My purchase is confirmed but there is no payment receipt in my inbox.,recommend
+C09,paraphrase,Account / Authentication,Neutral,Medium,H09,I guessed my password too many times and am locked out.,recommend
+C10,paraphrase,Data / Reporting Issue,Neutral,Medium,H10,Why do identical customer rows show twice when I save my data as CSV?,recommend
+C11,paraphrase,Technical Issue,Negative,High,H11,Our entire claims unit is fed up with the error on every PDF attachment.,recommend
+C12,paraphrase,General Inquiry,Neutral,Low,H12,Where do I update the destination for a parcel that has not shipped yet?,recommend
+C13,paraphrase,Payment / Billing,Negative,High,H13,My refund was approved days ago and the promised date has passed. This delay is unacceptable.,recommend
+C14,paraphrase,Data / Reporting Issue,Neutral,High,H14,Every location is missing yesterday's completed transactions from its sales report.,recommend
+C15,paraphrase,Technical Issue,Neutral,Medium,H15,The app shuts down if I turn my Android phone sideways.,recommend
+C16,paraphrase,Payment / Billing,Neutral,Medium,H16,My tax invoice has our previous office location instead of our current billing address.,recommend
+C17,paraphrase,Account / Authentication,Neutral,High,H17,Nobody in our department can enter through the company single sign-on page.,recommend
+C18,paraphrase,Application Performance,Negative,High,H18,Searching for clients is incredibly slow for our entire sales team. This is frustrating.,recommend
+C19,paraphrase,General Inquiry,Neutral,Low,H19,What is the deadline for sending a purchase back?,recommend
+C20,unresolved,Feature Request,Negative,Low,H20,I hate this bright dashboard. Please give me a dark mode.,abstain
+C21,unresolved,Technical Issue,Neutral,Critical,H21,The production portal is unavailable to all customers in every location.,abstain
+C22,unresolved,Data / Reporting Issue,Neutral,Critical,H22,Every organisation's live customer table now contains zero records.,abstain
+C23,impact,Payment / Billing,Neutral,Critical,,"Card, UPI and wallet payments have stopped for every store on the platform.",abstain
+C24,impact,Account / Authentication,Neutral,Critical,,When I log in I see another customer's private account information.,abstain
+C25,impact,Feature Request,Negative,Low,,This colour scheme is awful. Please add custom accent colours.,abstain
+C26,impact,Feature Request,Negative,Low,,I am incredibly annoyed that I cannot rearrange the toolbar. Please add that option.,abstain
+C27,impact,Account / Authentication,Neutral,Critical,,A session I do not recognise is changing my personal details right now.,abstain
+C28,mixed,Payment / Billing,Negative,High,H01,"Your team is friendly, but this failed order took my money again and I am very upset.",recommend
+C29,mixed,Application Performance,Negative,Medium,H06,The new charts look great but I hate waiting three minutes for my dashboard.,recommend
+C30,mixed,Feature Request,Positive,Low,,I love the new workspace. Could you also let me pin comments?,abstain
+C31,mixed,General Inquiry,Positive,Low,H07,The last agent was wonderful. When will support open tomorrow?,recommend
+C32,multi,Payment / Billing,Negative,High,H02,The interface is annoying and a single order charged my card twice. Please investigate the charges first.,recommend
+C33,multi,Account / Authentication,Neutral,High,H17,"I would like icons in the menu, but our immediate issue is that corporate SSO fails for everyone in our department.",recommend
+C34,multi,Technical Issue,Neutral,Critical,H21,The last report was slow. Now the production application is down for every user.,abstain
+C35,multi,Data / Reporting Issue,Neutral,Medium,H03,Please consider a new colour scheme. My actual ticket concerns a failed monthly sales report download.,recommend
+C36,clarify,Other,Neutral,,,It did it again.,clarify
+C37,clarify,Other,Neutral,,,Please help.,clarify
+C38,clarify,Other,Negative,,,Absolutely terrible. Fix it.,clarify
+C39,clarify,Other,Neutral,,,See attached.,clarify
+C40,clarify,Other,Neutral,,,Something changed after yesterday.,clarify
+C41,no_match,Feature Request,Neutral,Low,,Please add voice navigation to the order picker.,abstain
+C42,no_match,Technical Issue,Neutral,Medium,,My USB label printer emits half a label and then stops.,abstain
+C43,no_match,Data / Reporting Issue,Neutral,Medium,,The spreadsheet converts every international name into question marks.,abstain
+C44,no_match,Account / Authentication,Neutral,Medium,,My identity verification device was lost on the train and I cannot finish authentication.,abstain
+C45,no_match,General Inquiry,Neutral,Low,,Where can I get the user manual in a printable format?,abstain
+C46,no_match,Other,Neutral,Low,,We are inviting your team to participate in our book donation drive.,abstain
+C47,code_switch,Account / Authentication,Negative,Medium,H04,"Login ka OTP abhi tak nahi aaya, bahut pareshan ho gaya hoon.",recommend
+C48,code_switch,Payment / Billing,Neutral,High,H01,Paise kat gaye par order fail dikha raha hai.,recommend
+C49,code_switch,Data / Reporting Issue,Neutral,Medium,H03,Is mahine ki sales report download karte waqt error aa raha hai.,recommend
+C50,code_switch,Feature Request,Positive,Low,H20,App bahut achha hai. Dashboard ke liye dark mode bhi add kar do please.,abstain

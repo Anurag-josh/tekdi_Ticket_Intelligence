@@ -1,0 +1,7 @@
+digraph schema {
+graph [bgcolor="transparent" rankdir=LR pad=.2 ranksep=.4 nodesep=.3]
+node [fontname="DejaVu Sans" shape=box style="rounded,filled" color="#bcd3cf" fontcolor="#17353c" fillcolor="#eef6f4" margin=".2,.14"]
+edge [color="#448378" arrowsize=.7 fontname="DejaVu Sans" fontsize=10]
+jobs [label="jobs\nID, state, results"]; tickets[label="tickets\nUUID, complaint, status"]; analyses[label="analyses\nTicket UUID, labels, evidence"]; categories[label="categories\nName, phrases, team"]
+jobs -> tickets [label="JSON references" style=dashed]; tickets -> analyses [label="1 to 0 or 1"]; categories -> analyses [label="Rule at intake" style=dashed]
+}

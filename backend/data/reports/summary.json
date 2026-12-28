@@ -1,0 +1,194 @@
+{
+  "seed": 42,
+  "tickets": 320,
+  "split": {
+    "train": 224,
+    "validation": 48,
+    "test": 48
+  },
+  "raw_rows": 320,
+  "duplicates_removed": 0,
+  "unassigned_priority": 10,
+  "groups_across_splits": 0,
+  "texts_across_splits": 0,
+  "augmented_train_including_originals": 2016,
+  "history": {
+    "resolved": 19,
+    "open": 3
+  },
+  "challenge_actions": {
+    "recommend": 28,
+    "abstain": 17,
+    "clarify": 5
+  },
+  "distributions": [
+    {
+      "name": "all",
+      "tickets": 320,
+      "groups": 160,
+      "sentiment": {
+        "Neutral": 203,
+        "Negative": 77,
+        "Positive": 40
+      },
+      "priority": {
+        "Low": 124,
+        "Medium": 114,
+        "High": 60,
+        "Critical": 12,
+        "Clarify first": 10
+      },
+      "team": {
+        "Customer Support": 98,
+        "Product / Business Team": 50,
+        "Backend Development": 44,
+        "Frontend Development": 40,
+        "Finance / Billing Support": 40,
+        "Database Team": 30,
+        "Infrastructure / DevOps": 18
+      },
+      "category": {
+        "General Inquiry": 40,
+        "Other": 40,
+        "Account / Authentication": 40,
+        "Payment / Billing": 40,
+        "Data / Reporting Issue": 40,
+        "Feature Request": 40,
+        "Application Performance": 40,
+        "Technical Issue": 40
+      },
+      "words": {
+        "min": 7,
+        "median": 13.0,
+        "p95": 18.0,
+        "max": 20
+      }
+    },
+    {
+      "name": "train",
+      "tickets": 224,
+      "groups": 112,
+      "sentiment": {
+        "Neutral": 145,
+        "Negative": 50,
+        "Positive": 29
+      },
+      "priority": {
+        "Low": 86,
+        "Medium": 82,
+        "High": 44,
+        "Critical": 6,
+        "Clarify first": 6
+      },
+      "team": {
+        "Customer Support": 68,
+        "Product / Business Team": 36,
+        "Backend Development": 30,
+        "Finance / Billing Support": 28,
+        "Frontend Development": 26,
+        "Database Team": 22,
+        "Infrastructure / DevOps": 14
+      },
+      "category": {
+        "Account / Authentication": 28,
+        "Payment / Billing": 28,
+        "Data / Reporting Issue": 28,
+        "Feature Request": 28,
+        "Other": 28,
+        "General Inquiry": 28,
+        "Technical Issue": 28,
+        "Application Performance": 28
+      },
+      "words": {
+        "min": 7,
+        "median": 12.5,
+        "p95": 18.0,
+        "max": 20
+      }
+    },
+    {
+      "name": "validation",
+      "tickets": 48,
+      "groups": 24,
+      "sentiment": {
+        "Neutral": 31,
+        "Negative": 12,
+        "Positive": 5
+      },
+      "priority": {
+        "Low": 18,
+        "Medium": 18,
+        "High": 8,
+        "Clarify first": 2,
+        "Critical": 2
+      },
+      "team": {
+        "Customer Support": 18,
+        "Backend Development": 8,
+        "Finance / Billing Support": 6,
+        "Frontend Development": 6,
+        "Product / Business Team": 6,
+        "Database Team": 2,
+        "Infrastructure / DevOps": 2
+      },
+      "category": {
+        "General Inquiry": 6,
+        "Other": 6,
+        "Account / Authentication": 6,
+        "Payment / Billing": 6,
+        "Data / Reporting Issue": 6,
+        "Application Performance": 6,
+        "Feature Request": 6,
+        "Technical Issue": 6
+      },
+      "words": {
+        "min": 8,
+        "median": 13.0,
+        "p95": 18.0,
+        "max": 19
+      }
+    },
+    {
+      "name": "test",
+      "tickets": 48,
+      "groups": 24,
+      "sentiment": {
+        "Neutral": 27,
+        "Negative": 15,
+        "Positive": 6
+      },
+      "priority": {
+        "Low": 20,
+        "Medium": 14,
+        "High": 8,
+        "Critical": 4,
+        "Clarify first": 2
+      },
+      "team": {
+        "Customer Support": 12,
+        "Frontend Development": 8,
+        "Product / Business Team": 8,
+        "Database Team": 6,
+        "Finance / Billing Support": 6,
+        "Backend Development": 6,
+        "Infrastructure / DevOps": 2
+      },
+      "category": {
+        "General Inquiry": 6,
+        "Application Performance": 6,
+        "Data / Reporting Issue": 6,
+        "Technical Issue": 6,
+        "Payment / Billing": 6,
+        "Account / Authentication": 6,
+        "Feature Request": 6,
+        "Other": 6
+      },
+      "words": {
+        "min": 8,
+        "median": 14.5,
+        "p95": 18.0,
+        "max": 20
+      }
+    }
+  ]
+}

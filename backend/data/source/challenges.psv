@@ -1,0 +1,51 @@
+case|kind|category|sentiment|priority|expected_match|text
+C01|paraphrase|B|N|H|H01|The restaurant never got the order. My balance dropped by ₹780 and the app marked it unsuccessful.
+C02|paraphrase|B|D|H|H02|I am furious. I have one purchase and two successful debits of ₹950 each.
+C03|paraphrase|D|N|M|H03|I receive an error each time I try to save this month's sales numbers as a file.
+C04|paraphrase|A|D|M|H04|I am tired of waiting for the sign-in SMS. It has been two hours.
+C05|paraphrase|A|N|M|H05|Even the newest email for resetting my password opens a page saying the link is no longer valid.
+C06|paraphrase|P|N|M|H06|I timed the main dashboard today. It needs 128 seconds to show anything.
+C07|paraphrase|G|N|L|H07|Is anyone on the support line during the weekend?
+C08|paraphrase|B|N|M|H08|My purchase is confirmed but there is no payment receipt in my inbox.
+C09|paraphrase|A|N|M|H09|I guessed my password too many times and am locked out.
+C10|paraphrase|D|N|M|H10|Why do identical customer rows show twice when I save my data as CSV?
+C11|paraphrase|T|D|H|H11|Our entire claims unit is fed up with the error on every PDF attachment.
+C12|paraphrase|G|N|L|H12|Where do I update the destination for a parcel that has not shipped yet?
+C13|paraphrase|B|D|H|H13|My refund was approved days ago and the promised date has passed. This delay is unacceptable.
+C14|paraphrase|D|N|H|H14|Every location is missing yesterday's completed transactions from its sales report.
+C15|paraphrase|T|N|M|H15|The app shuts down if I turn my Android phone sideways.
+C16|paraphrase|B|N|M|H16|My tax invoice has our previous office location instead of our current billing address.
+C17|paraphrase|A|N|H|H17|Nobody in our department can enter through the company single sign-on page.
+C18|paraphrase|P|D|H|H18|Searching for clients is incredibly slow for our entire sales team. This is frustrating.
+C19|paraphrase|G|N|L|H19|What is the deadline for sending a purchase back?
+C20|unresolved|F|D|L|H20|I hate this bright dashboard. Please give me a dark mode.
+C21|unresolved|T|N|C|H21|The production portal is unavailable to all customers in every location.
+C22|unresolved|D|N|C|H22|Every organisation's live customer table now contains zero records.
+C23|impact|B|N|C||Card, UPI and wallet payments have stopped for every store on the platform.
+C24|impact|A|N|C||When I log in I see another customer's private account information.
+C25|impact|F|D|L||This colour scheme is awful. Please add custom accent colours.
+C26|impact|F|D|L||I am incredibly annoyed that I cannot rearrange the toolbar. Please add that option.
+C27|impact|A|N|C||A session I do not recognise is changing my personal details right now.
+C28|mixed|B|D|H|H01|Your team is friendly, but this failed order took my money again and I am very upset.
+C29|mixed|P|D|M|H06|The new charts look great but I hate waiting three minutes for my dashboard.
+C30|mixed|F|P|L||I love the new workspace. Could you also let me pin comments?
+C31|mixed|G|P|L|H07|The last agent was wonderful. When will support open tomorrow?
+C32|multi|B|D|H|H02|The interface is annoying and a single order charged my card twice. Please investigate the charges first.
+C33|multi|A|N|H|H17|I would like icons in the menu, but our immediate issue is that corporate SSO fails for everyone in our department.
+C34|multi|T|N|C|H21|The last report was slow. Now the production application is down for every user.
+C35|multi|D|N|M|H03|Please consider a new colour scheme. My actual ticket concerns a failed monthly sales report download.
+C36|clarify|O|N|?||It did it again.
+C37|clarify|O|N|?||Please help.
+C38|clarify|O|D|?||Absolutely terrible. Fix it.
+C39|clarify|O|N|?||See attached.
+C40|clarify|O|N|?||Something changed after yesterday.
+C41|no_match|F|N|L||Please add voice navigation to the order picker.
+C42|no_match|T|N|M||My USB label printer emits half a label and then stops.
+C43|no_match|D|N|M||The spreadsheet converts every international name into question marks.
+C44|no_match|A|N|M||My identity verification device was lost on the train and I cannot finish authentication.
+C45|no_match|G|N|L||Where can I get the user manual in a printable format?
+C46|no_match|O|N|L||We are inviting your team to participate in our book donation drive.
+C47|code_switch|A|D|M|H04|Login ka OTP abhi tak nahi aaya, bahut pareshan ho gaya hoon.
+C48|code_switch|B|N|H|H01|Paise kat gaye par order fail dikha raha hai.
+C49|code_switch|D|N|M|H03|Is mahine ki sales report download karte waqt error aa raha hai.
+C50|code_switch|F|P|L|H20|App bahut achha hai. Dashboard ke liye dark mode bhi add kar do please.

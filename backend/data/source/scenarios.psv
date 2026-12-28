@@ -1,0 +1,161 @@
+group|priority|team|title|report|paraphrase
+T01|H|BE|Upload fails|Every PDF upload returns an error for our claims team.|Our claims staff cannot attach any PDF to a case.
+T02|M|FE|Mobile crash|The Android app closes when I rotate my phone.|Switching my mobile to landscape quits the app.
+T03|C|OPS|Site unavailable|The entire production site is unavailable to every customer.|All customers are seeing a service unavailable page across the portal.
+T04|M|FE|Broken save button|I cannot click Save after I edit my address.|The address form stops responding when I press save.
+T05|H|BE|Notifications missing|No dispatch notifications are reaching our warehouse staff.|Everyone in the warehouse has stopped getting order alerts.
+T06|M|FE|Camera preview|The scanner shows a blank camera preview on my phone.|When I try to scan a barcode I see a black square.
+T07|M|BE|Calendar sync|My calendar changes never sync to my second device.|Meetings I add on desktop do not appear on my tablet.
+T08|H|BE|Checkout error|Customers in our region get an error before the payment screen opens.|The checkout page fails to open for buyers across this region.
+T09|L|FE|Overlapping text|The help caption overlaps the menu icon but both work.|Words in the help panel cover part of an icon.
+T10|H|BE|Orders stuck|Our dispatch queue has stopped sending orders to couriers.|No new shipping requests reach delivery partners from our store.
+T11|M|FE|Attachment preview|Photos open as grey boxes when I preview an attachment.|I can download images but cannot view them inside the app.
+T12|M|FE|Form resets|Moving back one step clears my draft application.|My answers disappear when I return to the previous screen.
+T13|H|OPS|Integration unavailable|Our inventory integration returns a connection error for every warehouse.|All warehouse systems have lost their connection to the inventory service.
+T14|M|FE|Microphone access|My microphone is enabled but the call has no sound.|The app cannot pick up my voice during a meeting.
+T15|L|FE|Wrong link|The footer help link leads to a page that does not exist.|I get a 404 from the help link at the bottom.
+T16|H|BE|Approval action fails|Managers cannot approve any pending leave requests.|All leave approvals in our office return an error.
+T17|M|BE|Messages not sent|My messages remain in the outbox even with a connection.|The chat will receive replies but my own messages never send.
+T18|C|OPS|Production outage|All branches have lost access to the production application.|No branch can operate because the main service is offline.
+T19|M|FE|Print layout|Printing my shipping label cuts off the bottom barcode.|The end of the parcel label is missing in print view.
+T20|M|FE|File picker|The file picker closes before I can select a document.|Tapping browse immediately dismisses the attachment window.
+B01|H|FIN|Failed transaction|My bank shows a debit but checkout says payment failed.|Money left my account without a successful purchase.
+B02|H|FIN|Duplicate charge|I was billed twice for one order.|My statement has two deductions for a single purchase.
+B03|H|FIN|Refund overdue|My approved refund has not arrived after the promised date.|The deadline for returning my money passed with no bank credit.
+B04|M|FIN|Invoice address|My invoice uses the old billing address.|The tax receipt still lists my previous office address.
+B05|M|FIN|Wrong tax|GST on my latest bill differs from the checkout total.|The invoice tax is higher than the amount shown before payment.
+B06|H|FIN|Renewal declined|Our company subscription expires today and every renewal payment fails.|We cannot pay to renew our business plan before it ends today.
+B07|M|FIN|Coupon ignored|My valid voucher did not reduce the amount charged.|The discount was shown but the final price ignored my promo code.
+B08|H|FIN|Wallet debit|My wallet balance decreased even though I cancelled the order before confirmation.|The cancelled checkout took money from my wallet.
+B09|M|FIN|Receipt missing|The payment succeeded but I never received my receipt.|There is no invoice for my completed card purchase.
+B10|H|FIN|Payout missing|Our merchant settlement is overdue and payroll is blocked.|We still have no payout for last week and cannot pay staff.
+B11|M|FIN|Incorrect plan price|The standard plan appears at the premium rate on my invoice.|I am paying for a higher tier than the subscription I selected.
+B12|L|FIN|Billing cycle|Can I change from monthly billing to annual billing?|How can I pay once a year for this subscription?
+B13|M|FIN|Card update|I cannot replace the saved card for my next renewal.|The billing page keeps reverting to my previous payment method.
+B14|H|FIN|Charge after cancellation|A renewal was charged after my subscription ended.|I was debited for a plan I already cancelled.
+B15|M|FIN|Partial credit|My refund is smaller than the amount on the return receipt.|Only part of the approved reimbursement reached my bank.
+B16|H|FIN|Paid plan inactive|Our team paid for an upgrade but everyone still has the free tier limits.|The subscription fee was collected without activating paid access for our team.
+B17|L|FIN|Payment methods|Does the billing portal accept UPI?|Can I use a UPI app to pay the subscription fee?
+B18|M|FIN|Wrong currency|My bill is in dollars even though the checkout amount was in rupees.|The currency changed between the payment screen and my receipt.
+B19|C|FIN|Payments unavailable|All merchants across the service are unable to accept any payments.|Every payment method is failing for every store on the platform.
+B20|M|FIN|Unexpected fee|My statement includes a processing fee that was absent at checkout.|A service charge appeared only on the final bill.
+A01|M|CS|OTP missing|I cannot log in because the SMS code never arrives.|No one-time password reaches my phone at sign-in.
+A02|M|CS|Reset link expired|My password reset link says expired immediately.|The new link to change my password is already invalid.
+A03|M|CS|Account locked|My profile is locked after several failed sign-in attempts.|I tried the wrong password and now my account is blocked.
+A04|H|BE|Company sign-in|Our whole department is unable to authenticate using corporate SSO.|Every employee in my team gets an error during single sign-on.
+A05|M|CS|Changed phone|I lost my old phone and cannot complete verification.|My second factor is on a device I no longer have.
+A06|M|BE|Unexpected logout|My session ends each time I switch tabs.|Changing browser tabs forces me to sign in again.
+A07|M|CS|Email verification|The confirmation link never reaches my registration email.|I cannot activate my new account without the verification email.
+A08|H|CS|Missing admin rights|Our only administrator lost access to the staff management panel.|No one in our office can manage staff because admin permissions disappeared.
+A09|C|OPS|Unrecognised access|I can see an unknown session making changes to my account right now.|Someone else is actively editing my profile without my permission.
+A10|M|CS|Registration conflict|Registration says my email is already in use.|The sign-up page thinks I have an existing account.
+A11|M|CS|Wrong role|I was assigned viewer permissions instead of editor.|My account can read documents but lacks the editing role I was granted.
+A12|M|BE|Login loop|I return to the login screen after entering valid credentials.|Signing in brings me straight back to the same authentication page.
+A13|L|CS|Change password|Where do I update my current password?|How do I change the password while signed in?
+A14|M|CS|Recovery address|My account recovery email belongs to my old employer.|I cannot receive recovery instructions at the old work address.
+A15|M|CS|Invitation invalid|My workspace invitation is rejected when I try to join.|I received a team invite but the invitation token is invalid.
+A16|M|CS|Authenticator rejected|The verification app generates codes that the site rejects.|My two-factor authentication codes are always marked incorrect.
+A17|C|OPS|Cross-account access|Signing in shows me a different customer's private account.|My session opens someone else's profile and personal information.
+A18|M|CS|Profile disabled|The portal says my user account is deactivated.|My profile was disabled and I cannot access the workspace.
+A19|H|BE|Tenant access denied|All our employees lost access to the company workspace after the domain change.|Nobody in our organisation can enter the tenant using the new domain.
+A20|L|CS|Sign out devices|How can I log out of all my old devices?|Where can I end my other active sessions?
+P01|M|BE|Slow dashboard|My dashboard takes two minutes to load.|I wait 120 seconds before the home panel appears.
+P02|H|BE|Search latency|Our sales team waits a minute for every customer search.|Looking up a client takes over sixty seconds for all sales staff.
+P03|M|FE|Scrolling lag|My phone stutters when I scroll through the feed.|The mobile list moves in jumps when I swipe down.
+P04|H|OPS|Peak load delay|Every branch experiences a major slowdown during lunch hours.|The system is very slow for all stores at midday.
+P05|M|FE|Memory usage|My browser tab keeps using more memory the longer it stays open.|After an hour this app consumes most of the RAM on my laptop.
+P06|M|BE|Slow upload|A one megabyte file takes ten minutes to upload on my connection.|Even small attachments eventually finish uploading only after a long delay.
+P07|H|DB|Slow queries|The nightly queries now run for six hours and delay operations.|Database processing takes most of the night and blocks our morning shift.
+P08|M|FE|Startup delay|The mobile app takes forty seconds to start on my phone.|I have to wait nearly a minute for the splash screen to clear.
+P09|M|OPS|Download speed|My file downloads finish but transfer speeds are very low.|Downloading a small document now takes several minutes.
+P10|H|BE|API response time|Our order API latency rose above ten seconds and deliveries are delayed.|The order endpoint responds too slowly for the dispatch team to keep up.
+P11|M|FE|Delayed typing|Characters appear a few seconds after I type in the editor.|There is a long pause between each keypress and text appearing.
+P12|L|FE|Animation stutter|The loading animation occasionally skips a frame without delaying anything.|The spinner looks slightly jerky but everything completes on time.
+P13|M|FE|Battery drain|Using the app for fifteen minutes drains half my battery.|My phone loses charge rapidly only when this app is open.
+P14|H|OPS|Video buffering|Our entire class pauses every few seconds for video buffering.|Repeated streaming delays interrupt lessons for every student.
+P15|M|FE|High processor usage|Opening the editor drives CPU usage on my laptop to nearly full.|The editor consumes most of my processor even while idle.
+P16|H|DB|Slow imports|Our bulk import now takes four hours and misses the daily deadline.|The team cannot finish on schedule because importing records takes all morning.
+P17|M|BE|Slow filtering|Applying filters takes thirty seconds before the list updates.|My results appear after a long wait whenever I narrow the search.
+P18|M|BE|Notification delay|My messages arrive twenty minutes after they are sent.|There is a long delay before I receive each chat message.
+P19|M|FE|Page switching|Moving between sections takes fifteen seconds on my device.|Navigation pauses for several seconds before each page opens.
+P20|H|OPS|Regional slowdown|The portal still works but response times in our entire region exceed a minute.|Every local office waits more than sixty seconds for pages to respond.
+F01|L|PROD|Dark mode|Please add a dark theme to the dashboard.|Could you include a night mode for the home screen?
+F02|L|PROD|Extra export option|I would like a new option to export reports as spreadsheets.|Can you add Excel to the available download formats?
+F03|L|PROD|Schedule delivery|It would help to schedule weekly reports by email.|Please build an automatic Monday email for my summaries.
+F04|L|PROD|Language support|Please introduce Marathi as an interface language.|Can the menus be translated into Marathi in a future release?
+F05|L|PROD|Offline access|I want to save lessons for offline viewing.|Please let us read course material without an internet connection.
+F06|L|PROD|Custom shortcuts|I would like configurable keyboard shortcuts.|Can we assign our own hotkeys for common actions?
+F07|L|PROD|Quick filters|Please add saved filters to customer search.|I want to reuse a set of search conditions next time.
+F08|L|PROD|Bulk editing|Could we update the status of many orders at once?|Please add an action to edit several records together.
+F09|L|PROD|Biometric sign-in|Please introduce fingerprint login on Android.|I want to unlock the app with my fingerprint.
+F10|L|PROD|Custom dashboard|Let users rearrange dashboard widgets.|I would like to drag the home screen cards into my preferred order.
+F11|L|PROD|New integration|Please add a calendar integration for our meetings.|I would like a new connector for external calendars.
+F12|L|PROD|Favourite items|Can we have a bookmark button for important articles?|Please add a way to save articles to a favourites list.
+F13|L|PROD|Notification preferences|I want an option to mute notifications during weekends.|Could you add quiet hours to the alert settings?
+F14|L|PROD|Team mentions|Please support tagging team members in comments.|I would like to mention colleagues directly in a thread.
+F15|L|PROD|Undo changes|Please build an undo action for recent edits.|I want a button to reverse my last change.
+F16|L|PROD|Larger font|Could you introduce adjustable text size in the mobile app?|Please let me choose a larger font within the application.
+F17|L|PROD|Automatic drafts|Please add autosave for long forms.|I would like my unfinished applications saved as I type.
+F18|L|PROD|Recurring tasks|I want a way to repeat a task every month.|Please introduce recurring reminders for regular work.
+F19|L|PROD|Custom branding|Can you add an option to put our logo on invoices?|We would like to personalise receipts with company branding.
+F20|L|PROD|Compare plans|I would like a side-by-side subscription comparison tool.|Please build a table to compare the features of different plans.
+D01|M|BE|Report export failure|I cannot download the monthly sales report.|Exporting my monthly sales figures returns an error.
+D02|H|DB|Incorrect totals|Our financial report totals are wrong and we cannot close the books.|The accounts team cannot reconcile the month because summed values differ.
+D03|M|DB|Duplicate rows|My exported spreadsheet contains the same record twice.|I see repeated entries in my CSV report.
+D04|H|DB|Missing orders|Yesterday's completed orders are absent from all branch reports.|Every store is missing a full day of sales in its figures.
+D05|M|DB|Wrong dates|The downloaded file shifts my transaction dates back one day.|My exported dates are a day earlier than the originals.
+D06|M|FE|Chart mismatch|The dashboard graph shows different numbers from the table below it.|The plotted sales values disagree with the tabular data.
+D07|H|DB|Stale inventory|All stores are selling from yesterday's inventory count.|Stock levels in the reports have stopped updating for every shop.
+D08|M|BE|Broken encoding|Names in my downloaded CSV contain unreadable symbols.|Accented letters are corrupted in the export file.
+D09|H|DB|Records missing|Our team lost client records after the import.|Customer entries vanished from the database following the migration.
+D10|M|DB|Empty report|My attendance report is blank despite saved check-ins.|The attendance summary has no rows for my recorded sessions.
+D11|M|BE|Ignored filter|My regional export includes data from every region.|The report download ignores my selected location filter.
+D12|C|DB|Missing production data|All customer records have disappeared from the live system across all regions.|The production database shows zero client entries for every organisation.
+D13|M|DB|Rounding problem|The summary rounds each transaction before calculating the total.|Monthly figures differ because decimals are removed too early.
+D14|M|BE|Missing columns|The exported order file leaves out the tracking column.|Tracking IDs are visible on screen but absent from my download.
+D15|H|DB|Incorrect headcount|Our payroll report counts inactive employees and blocks salary processing.|We cannot run payroll because former employees appear as current staff.
+D16|M|DB|Old profile values|The report still displays my previous department after the transfer.|My updated team information is missing from the staff summary.
+D17|M|FE|Truncated report|My PDF report omits the final page of results.|The last section of my report disappears in the PDF.
+D18|M|DB|Incorrect ranking|The leaderboard orders lower scores above higher scores.|My ranking report lists results in the wrong order.
+D19|H|DB|Audit gap|Our compliance submission is blocked by missing audit entries.|We cannot finish the compliance report because the audit log has gaps.
+D20|M|BE|Duplicate summary|The weekly summary includes my cancelled orders as completed sales.|Cancelled purchases still increase the completed sales count in my report.
+G01|L|CS|Support hours|When is the support team available?|What are your customer service working hours?
+G02|L|CS|Office address|Where is your nearest branch in Pune?|Could you tell me the location of your Pune office?
+G03|L|CS|Update address|How do I change my delivery address?|Where can I edit the shipping location on my profile?
+G04|L|CS|Getting started|Where can I find the beginner guide?|Is there a tutorial for first-time users?
+G05|L|CS|Upload size|What is the maximum size for a file attachment?|How large can a document be when I upload it?
+G06|L|CS|Device support|Which Android versions do you support?|Will the app run on my older Android phone?
+G07|L|CS|Tracking an order|Where do I check the delivery status?|How can I track a parcel I have ordered?
+G08|L|CS|Return policy|How many days do I have to return an item?|What is the normal return window for a purchase?
+G09|L|CS|Training schedule|When is your next training webinar?|Where can I see upcoming onboarding sessions?
+G10|L|CS|Plan details|What is included in the basic subscription?|Which tools come with the starter plan?
+G11|L|CS|Contact support|Is there a phone number for customer support?|How do I speak with a support representative?
+G12|L|CS|Language settings|Where is the existing language setting?|How do I switch the app to English?
+G13|L|CS|About storage|How much storage is available in my workspace?|Where can I see our current file storage allowance?
+G14|L|CS|Track a request|How do I check the status of an earlier support request?|Where can I see progress on a ticket I filed?
+G15|L|CS|Maintenance dates|When is the next scheduled maintenance window?|Are there planned service breaks this weekend?
+G16|L|CS|Change timezone|How can I set the correct time zone for my calendar?|Where do I select my local time zone?
+G17|L|CS|User manual|Is the product manual available as a PDF?|Where can I find a printable copy of your documentation?
+G18|L|CS|Notification settings|How can I turn off email notifications?|Where do I manage the alerts sent to my inbox?
+G19|L|CS|Delivery area|Do you deliver to Solapur?|Is my city covered by your shipping service?
+G20|L|CS|Accessibility|How do I enable the existing screen reader mode?|Where are the accessibility controls in the portal?
+O01|L|CS|Lost property|I left my umbrella at the reception desk.|Has anyone found a green umbrella in the lobby?
+O02|L|PROD|Sponsorship|Our college is looking for a sponsor for its festival.|We would like your company to sponsor a student event.
+O03|L|CS|Wrong recipient|I intended this message for a different company.|Please disregard my enquiry because I selected the wrong recipient.
+O04|L|CS|Job application|I am submitting a resume for an internship.|Please forward my CV to your recruiting team.
+O05|L|PROD|Press request|A local newspaper would like an interview with your founder.|We are seeking a company spokesperson for a media interview.
+O06|L|CS|Test submission|Checking whether this form reaches anyone.|This is a test message for the contact form.
+O07|L|CS|Unrelated advertising|We supply office stationery at wholesale prices.|Our company offers discounted paper and printing supplies.
+O08|L|PROD|Partnership|Our association wants to explore a business partnership.|We are proposing a joint distribution arrangement.
+O09|L|CS|Thank you note|The earlier conversation is complete and no action remains.|This is a closing note about an earlier call with no further request.
+O10|L|CS|Research survey|We invite your employees to take part in a university survey.|Our research group is collecting responses from industry professionals.
+O11|L|CS|Catering|We can provide meals for your staff canteen.|Our kitchen would like to supply lunches to your office.
+O12|L|PROD|Speaker invitation|We would like your engineering lead to speak at a conference.|Please pass this guest lecture invitation to a senior developer.
+O13|L|CS|Unclear follow-up|The same thing happened once more.|It happened again with the other one.
+O14|L|CS|Need assistance|I need someone to help with something.|Can somebody take a look at this for me?
+O15|L|CS|Missing attachment|I meant to send a screenshot but forgot to include it.|My earlier note had no attachment and no explanation.
+O16|L|CS|Unrelated travel|I am looking for the station platform for my train.|Which platform does the evening train leave from?
+O17|L|PROD|Community donation|Our local charity is collecting school supplies.|This is an invitation to donate books to our neighbourhood drive.
+O18|L|CS|No context|This one is different from the previous one.|I am referring to the one from earlier.
+O19|L|CS|Call request|Please call me when someone is free.|I would prefer to discuss the matter by phone.
+O20|L|CS|Venue booking|Our club wants to rent a conference hall for a weekend.|I would like to reserve an event venue for our reunion.
