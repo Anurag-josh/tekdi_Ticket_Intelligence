@@ -50,6 +50,11 @@ def list_tickets(
     return service.list_tickets(session, filters, limit, offset)
 
 
+@router.delete("/tickets/all")
+def delete_all_tickets(session: DB):
+    return service.delete_all_tickets(session)
+
+
 @router.get("/tickets/{ticket_id}", response_model=TicketDetail)
 def ticket_detail(ticket_id: UUID, session: DB):
     return service.details(session, service.get(session, ticket_id))

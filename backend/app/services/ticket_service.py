@@ -4,7 +4,7 @@ from collections import Counter
 
 from fastapi import HTTPException
 from scripts.dataset import CATEGORIES, TEAMS
-from sqlalchemy import func, or_, select
+from sqlalchemy import delete, func, or_, select
 
 from app.ml.pipeline import engine
 from app.models.ticket import Ticket
@@ -85,6 +85,13 @@ def create_ticket(db, payload, **kwargs):
     db.flush()
     analyse(db, ticket, **kwargs)
     return details(db, ticket)
+
+
+def delete_all_tickets(db):
+    db.execute(delete(Analysis))
+    result = db.execute(delete(Ticket))
+    db.commit()
+    return {"deleted": result.rowcount or 0}
 
 
 def query_rows(filters):

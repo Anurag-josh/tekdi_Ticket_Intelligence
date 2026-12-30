@@ -94,3 +94,14 @@ def test_migration_round_trip(database):
     command.downgrade(database, "base")
     command.upgrade(database, "head")
     command.check(database)
+
+
+def test_delete_all_tickets(client):
+    for _ in range(2):
+        assert client.post("/api/tickets", json=SAMPLE).status_code == 201
+    assert client.get("/api/tickets").json()["total"] == 2
+    deleted = client.delete("/api/tickets/all")
+    assert deleted.status_code == 200
+    assert deleted.json() == {"deleted": 2}
+    assert client.get("/api/tickets").json()["total"] == 0
+    assert client.delete("/api/tickets/all").json() == {"deleted": 0}

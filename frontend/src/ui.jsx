@@ -1,12 +1,18 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { request } from "./api/client.js";
+import { buildHash } from "./api/tickets.js";
 import { Search } from "lucide-react";
 
 export const pct = (value) => (100 * value).toFixed(1) + "%";
 export const human = (s) => s?.replaceAll("_", " ") || "Pending";
-export const navigate = (page) => {
-  window.location.hash = page;
+export const navigate = (page, params = {}) => {
+  window.location.hash = buildHash(page, params);
   window.scrollTo(0, 0);
+};
+export const replaceParams = (page, params = {}) => {
+  const next = buildHash(page, params);
+  window.history.replaceState(null, "", next);
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
 };
 
 export function useData(path) {
@@ -34,7 +40,10 @@ export function useData(path) {
 export function Wait({ error, reload }) {
   return error ? (
     <div role="alert">
-      {error} <button onClick={reload}>Try again</button>
+      {error}{" "}
+      <button type="button" onClick={reload}>
+        Try again
+      </button>
     </div>
   ) : (
     <p role="status">Loading workspace…</p>
@@ -48,6 +57,7 @@ export function Pill({ text }) {
 }
 
 export function Filters({ values, set, catalog }) {
+  const searchId = useId();
   const fields = {
     priority: ["Critical", "High", "Medium", "Low", "Clarify"],
     category: [
@@ -59,21 +69,27 @@ export function Filters({ values, set, catalog }) {
     status: ["open", "in_progress", "resolved"],
   };
   return (
-    <div className="filters">
-      <label className="search">
-        <Search size={17} />
+    <search className="filters" aria-label="Filter tickets">
+      <div className="search">
+        <Search size={17} aria-hidden="true" />
+        <label htmlFor={searchId} className="visually-hidden">
+          Search tickets
+        </label>
         <input
-          aria-label="Search tickets"
+          id={searchId}
           type="search"
           placeholder="Search tickets"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
           value={values.q || ""}
           onChange={(e) => set({ ...values, q: e.target.value })}
         />
-      </label>
+      </div>
       {Object.entries(fields).map(([key, options]) => (
         <select
           key={key}
-          aria-label={key}
+          aria-label={key[0].toUpperCase() + key.slice(1)}
           value={values[key] || ""}
           onChange={(e) => set({ ...values, [key]: e.target.value })}
         >
@@ -86,8 +102,10 @@ export function Filters({ values, set, catalog }) {
         </select>
       ))}
       {Object.values(values).some(Boolean) && (
-        <button onClick={() => set({})}>Clear</button>
+        <button type="button" onClick={() => set({})}>
+          Clear
+        </button>
       )}
-    </div>
+    </search>
   );
 }

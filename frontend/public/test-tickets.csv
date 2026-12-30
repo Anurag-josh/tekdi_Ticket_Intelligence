@@ -1,0 +1,11 @@
+title,description,customer_name,customer_email,external_id
+Checkout outage across all regions,"Checkout is returning 500 errors for all users since 09:00 UTC and nobody can complete purchases.",Demo Tester 1,tester01@example.com,TEST-001
+Duplicate card debit on failed order,"My payment of $49 was deducted twice from my account, but the order failed to confirm.",Demo Tester 2,tester02@example.com,TEST-002
+Unexpected OTP and password reset failure,"I am getting unknown session OTP prompts and cannot reset my password while locked out.",Demo Tester 3,tester03@example.com,TEST-003
+Monthly export missing rows,"The monthly CSV report export skips the last week of records and shows old department totals.",Demo Tester 4,tester04@example.com,TEST-004
+Slow dashboard and search for entire team,"Dashboard loading and search queries take over 25 seconds for every employee in our workspace.",Demo Tester 5,tester05@example.com,TEST-005
+Need dark mode and scheduled reports,"I am losing patience with this interface. Please add dark mode and scheduled weekly PDF exports.",Demo Tester 6,tester06@example.com,TEST-006
+Annual billing invoice question,"Your team has been wonderful! How do I download our annual subscription invoice from settings?",Demo Tester 7,tester07@example.com,TEST-007
+Help needed,Please help me fix it.,Demo Tester 8,tester08@example.com,TEST-008
+SSO login redirect loop,"Single sign-on authentication keeps redirecting back to the login screen for all new hires.",Demo Tester 9,tester09@example.com,TEST-009
+Webhook timeout on file uploads,"API webhook notifications fail with timeout errors whenever a user uploads attachments.",Demo Tester 10,tester10@example.com,TEST-010

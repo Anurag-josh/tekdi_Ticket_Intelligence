@@ -1,15 +1,30 @@
-import React, { useState } from "react";
-import { ArrowLeft, Check, X } from "lucide-react";
+import React, { useEffect, useId, useRef, useState } from "react";
+import { ArrowLeft, Check, Copy, X } from "lucide-react";
 import { Wait, Pill, pct, human, useData } from "../ui.jsx";
 import { send } from "../api/tickets.js";
+
+const MAX_RESOLUTION = 2500;
 
 export default function TicketDetails({ id }) {
   const path = "/tickets/" + id;
   const { data: t, error, reload } = useData(path);
   const [msg, setMsg] = useState("");
   const [saving, setSaving] = useState(false);
+  const [status, setStatus] = useState("open");
+  const [resolution, setResolution] = useState("");
+  const resolutionRef = useRef(null);
+  const formId = useId();
+
+  useEffect(() => {
+    if (!t) return;
+    setStatus(t.status);
+    setResolution(t.resolution || "");
+  }, [t?.id, t?.status, t?.resolution]);
+
   if (!t) return <Wait error={error} reload={reload} />;
   const a = t.analysis;
+  const willClearResolution = Boolean(t.resolution) && status !== "resolved";
+
   async function change(url, body, method = "PATCH") {
     setSaving(true);
     setMsg("");
@@ -23,15 +38,31 @@ export default function TicketDetails({ id }) {
       setSaving(false);
     }
   }
+
   function update(e) {
     e.preventDefault();
-    const values = Object.fromEntries(new FormData(e.target));
-    change("", values);
+    if (status === "resolved" && !resolution.trim()) {
+      resolutionRef.current?.focus();
+      setMsg("Document the actual resolution first.");
+      return;
+    }
+    change("", {
+      status,
+      resolution: status === "resolved" ? resolution.trim() : "",
+    });
   }
+
+  function useSuggestion(text) {
+    setStatus("resolved");
+    setResolution(text.slice(0, MAX_RESOLUTION));
+    setMsg("Copied suggestion into draft. Verify and save to resolve.");
+    setTimeout(() => resolutionRef.current?.focus(), 0);
+  }
+
   return (
     <>
       <a className="inline-flex gap-2 items-center mb-5" href="#inbox">
-        <ArrowLeft size={16} /> Inbox
+        <ArrowLeft size={16} aria-hidden="true" /> Inbox
       </a>
       <div className="workGrid">
         <div className="stack">
@@ -63,6 +94,7 @@ export default function TicketDetails({ id }) {
                   <div className="actions mt-4">
                     {["accepted", "rejected"].map((decision, i) => (
                       <button
+                        type="button"
                         className={
                           a.decision === decision ? "primary" : "secondary"
                         }
@@ -70,7 +102,11 @@ export default function TicketDetails({ id }) {
                         key={decision}
                         onClick={() => change("/feedback", { decision })}
                       >
-                        {i ? <X size={16} /> : <Check size={16} />}
+                        {i ? (
+                          <X size={16} aria-hidden="true" />
+                        ) : (
+                          <Check size={16} aria-hidden="true" />
+                        )}
                         {a.decision === decision
                           ? human(decision)
                           : i
@@ -78,6 +114,15 @@ export default function TicketDetails({ id }) {
                             : "Accept"}
                       </button>
                     ))}
+                    <button
+                      type="button"
+                      className="secondary"
+                      disabled={saving}
+                      onClick={() => useSuggestion(r.text)}
+                    >
+                      <Copy size={15} aria-hidden="true" />
+                      Use in resolution
+                    </button>
                   </div>
                 </div>
               ))}
@@ -99,6 +144,9 @@ export default function TicketDetails({ id }) {
                     {m.source} · {m.id} · {m.category} · {human(m.status)}
                   </small>
                   <p>{m.resolution || "No recorded resolution."}</p>
+                  {m.source === "Local ticket" && (
+                    <a href={"#ticket/" + m.id}>Open ticket →</a>
+                  )}
                 </details>
               ))}
             </article>
@@ -111,7 +159,12 @@ export default function TicketDetails({ id }) {
               <Pill text={t.priority} />
             </div>
             {!a ? (
-              <button onClick={() => change("/analyze", {}, "POST")}>
+              <button
+                type="button"
+                className="secondary"
+                disabled={saving}
+                onClick={() => change("/analyze", {}, "POST")}
+              >
                 Analyse older ticket
               </button>
             ) : (
@@ -152,39 +205,77 @@ export default function TicketDetails({ id }) {
               </>
             )}
           </article>
-          <form
-            key={t.status + t.resolution}
-            className="panel stack"
-            onSubmit={update}
-          >
+          <form className="panel stack" onSubmit={update}>
             <h2>Update ticket</h2>
-            <label>
-              Status
-              <select name="status" defaultValue={t.status}>
+            <div className="field">
+              <label htmlFor={formId + "-status"}>Status</label>
+              <select
+                id={formId + "-status"}
+                name="status"
+                value={status}
+                onChange={(e) => {
+                  setStatus(e.target.value);
+                  setMsg("");
+                }}
+              >
                 <option value="open">Open</option>
                 <option value="in_progress">In progress</option>
                 <option value="resolved">Resolved</option>
               </select>
-            </label>
-            <label>
-              Actual resolution
+            </div>
+            <div className="field">
+              <div className="between">
+                <label htmlFor={formId + "-resolution"}>
+                  Actual resolution
+                  {status === "resolved" ? " (required)" : ""}
+                </label>
+                <small className="counter" aria-live="off">
+                  {resolution.length} / {MAX_RESOLUTION}
+                </small>
+              </div>
               <textarea
+                ref={resolutionRef}
+                id={formId + "-resolution"}
                 rows={3}
                 name="resolution"
-                defaultValue={t.resolution || ""}
-                maxLength={2500}
-                placeholder="Required to resolve. Saved only for resolved tickets."
+                value={resolution}
+                required={status === "resolved"}
+                onChange={(e) => {
+                  setResolution(e.target.value);
+                  setMsg("");
+                }}
+                maxLength={MAX_RESOLUTION}
+                aria-describedby={formId + "-resolution-hint"}
+                placeholder={
+                  status === "resolved"
+                    ? "Document the verified outcome before saving."
+                    : "Required to resolve. Saved only for resolved tickets."
+                }
               />
-            </label>
-            <small>
-              Only enter verified outcomes without private details. Reopening
-              clears this field.
-            </small>
-            <button className="primary" disabled={saving}>
-              Save status
+              <small id={formId + "-resolution-hint"}>
+                Only enter verified outcomes without private details.
+              </small>
+            </div>
+            {willClearResolution && (
+              <p className="notice" role="status">
+                Saving as {human(status)} will clear the current recorded
+                resolution.
+              </p>
+            )}
+            <button type="submit" className="primary" disabled={saving}>
+              {saving ? "Saving…" : "Save status"}
             </button>
             {msg && (
-              <div role={msg === "Saved" ? "status" : "alert"}>{msg}</div>
+              <div
+                role={
+                  msg === "Saved" || msg.startsWith("Copied")
+                    ? "status"
+                    : "alert"
+                }
+                className={msg.startsWith("Copied") ? "notice" : undefined}
+              >
+                {msg}
+              </div>
             )}
           </form>
         </div>

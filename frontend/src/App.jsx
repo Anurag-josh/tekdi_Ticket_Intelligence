@@ -11,6 +11,7 @@ import {
   Layers3,
 } from "lucide-react";
 import { base } from "./api/client.js";
+import { parseHash } from "./api/tickets.js";
 import { navigate, useData } from "./ui.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Tickets from "./pages/Tickets.jsx";
@@ -25,22 +26,12 @@ const links = [
   ["import", "Import CSV", FileUp],
   ["history", "Reference cases", BookOpen],
   ["categories", "Categories", Tags],
-  ["review", "Live demo", Presentation],
+  ["review", "Walkthrough", Presentation],
 ];
 
 export default function App() {
   const [hash, change] = useState(location.hash);
-  useEffect(() => {
-    function onRoute() {
-      change(location.hash);
-      window.scrollTo(0, 0);
-    }
-    window.addEventListener("hashchange", onRoute);
-    return () => window.removeEventListener("hashchange", onRoute);
-  }, []);
-  const [route, id] = hash.slice(1).split("/");
-  const { data: catalog, reload, error } = useData("/categories");
-  const props = { catalog, reload, id };
+  const { route, id, params } = parseHash(hash);
   const pages = {
     overview: Dashboard,
     inbox: Tickets,
@@ -51,6 +42,30 @@ export default function App() {
     review: Review,
   };
   const key = pages[route] || route === "new" ? route : "overview";
+  const pageKey = key + (id ? "/" + id : "");
+
+  useEffect(() => {
+    let lastPageKey = pageKey;
+    function onRoute() {
+      const nextHash = location.hash;
+      const parsed = parseHash(nextHash);
+      const nextKey =
+        pages[parsed.route] || parsed.route === "new"
+          ? parsed.route
+          : "overview";
+      const nextPageKey = nextKey + (parsed.id ? "/" + parsed.id : "");
+      change(nextHash);
+      if (nextPageKey !== lastPageKey) {
+        lastPageKey = nextPageKey;
+        window.scrollTo(0, 0);
+      }
+    }
+    window.addEventListener("hashchange", onRoute);
+    return () => window.removeEventListener("hashchange", onRoute);
+  }, []);
+
+  const { data: catalog, reload, error } = useData("/categories");
+  const props = { catalog, reload, id, params };
   const Screen = pages[key];
   const title =
     key === "new"
@@ -58,17 +73,22 @@ export default function App() {
       : key === "ticket"
         ? "Ticket details"
         : links.find((x) => x[0] === key)?.[1];
+
+  useEffect(() => {
+    document.title = `${title} · Relay`;
+  }, [title]);
+
   return (
     <div className="shell">
       <aside>
         <div className="brand">
           <span>
-            <Layers3 size={22} />
+            <Layers3 size={22} aria-hidden="true" />
           </span>
           Relay
         </div>
         <small className="navlabel">Support desk</small>
-        <nav>
+        <nav aria-label="Primary">
           {links.map(([slug, label, Icon]) => (
             <a
               key={slug}
@@ -77,16 +97,21 @@ export default function App() {
                   ? "active"
                   : ""
               }
+              aria-current={
+                slug === key || (slug === "inbox" && key === "ticket")
+                  ? "page"
+                  : undefined
+              }
               href={"#" + slug}
             >
-              <Icon size={18} />
+              <Icon size={18} aria-hidden="true" />
               {label}
             </a>
           ))}
         </nav>
         <div className="sidefoot">
           <a href={base + "/docs"} target="_blank" rel="noreferrer">
-            <CodeXml size={18} />
+            <CodeXml size={18} aria-hidden="true" />
             API docs
           </a>
           <small>
@@ -96,7 +121,7 @@ export default function App() {
           </small>
         </div>
       </aside>
-      <main>
+      <main className={key === "review" ? "reviewMain" : undefined}>
         <header>
           <div>
             <span className="eyebrow">Ticket intelligence</span>
@@ -104,14 +129,17 @@ export default function App() {
           </div>
           {key !== "new" && (
             <a className="primary" href="#new">
-              <Plus size={17} />
+              <Plus size={17} aria-hidden="true" />
               New ticket
             </a>
           )}
         </header>
         {error && (
           <p role="alert">
-            {error} <button onClick={reload}>Reconnect</button>
+            {error}{" "}
+            <button type="button" onClick={reload}>
+              Reconnect
+            </button>
           </p>
         )}
         {key === "new" ? (
@@ -136,7 +164,7 @@ export default function App() {
             </article>
           </div>
         ) : (
-          <Screen key={hash} {...props} />
+          <Screen key={pageKey} {...props} />
         )}
       </main>
     </div>

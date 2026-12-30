@@ -1,13 +1,24 @@
-import React, { useState, useEffect } from "react";
-import { FileUp, Download } from "lucide-react";
+import React, { useEffect, useId, useRef, useState } from "react";
+import { FileUp, Download, X } from "lucide-react";
 import { request, base } from "../api/client.js";
-import { send, upload } from "../api/tickets.js";
+import { send, upload, validateCsvFile } from "../api/tickets.js";
 import { navigate, Wait, useData, Pill } from "../ui.jsx";
 
+function formatBytes(bytes) {
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
 export function Import({ id }) {
+  const fileInputRef = useRef(null);
+  const inputId = useId();
+  const [file, setFile] = useState(null);
+  const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
   const [pending, busy] = useState(false);
   const [job, set] = useState(null);
+
   useEffect(() => {
     if (!id) return;
     let active = true;
@@ -29,12 +40,47 @@ export function Import({ id }) {
       clearTimeout(timer);
     };
   }, [id]);
+
+  function pickFile(candidate) {
+    if (!candidate) return;
+    const problem = validateCsvFile(candidate);
+    if (problem) {
+      setFile(null);
+      setError(problem);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+    setError("");
+    setFile(candidate);
+  }
+
+  function clearFile() {
+    setFile(null);
+    setError("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
+
+  function onDrop(e) {
+    e.preventDefault();
+    setDragging(false);
+    const dropped = e.dataTransfer?.files?.[0];
+    pickFile(dropped);
+  }
+
   async function process(e) {
     e.preventDefault();
+    const chosen = file || fileInputRef.current?.files?.[0];
+    const problem = validateCsvFile(chosen);
+    if (problem) {
+      setError(problem);
+      fileInputRef.current?.focus();
+      return;
+    }
     busy(true);
     setError("");
     try {
-      const data = await upload(e.target.elements.csv.files[0]);
+      const data = await upload(chosen);
+      clearFile();
       navigate("import/" + data.id);
     } catch (err) {
       setError(err.message);
@@ -42,23 +88,63 @@ export function Import({ id }) {
       busy(false);
     }
   }
+
   return (
     <div className="duo">
-      <form className="panel stack" onSubmit={process}>
+      <form className="panel stack" onSubmit={process} noValidate>
         <h2>Upload a CSV file</h2>
         <p>
           Use UTF-8 with one ticket per row. The limit is 500 tickets or 2 MB
           per file.
         </p>
-        <div className="upload">
-          <FileUp size={32} />
+        <div
+          className={dragging ? "upload dragging" : "upload"}
+          onDragEnter={(e) => {
+            e.preventDefault();
+            setDragging(true);
+          }}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={(e) => {
+            e.preventDefault();
+            if (!e.currentTarget.contains(e.relatedTarget)) setDragging(false);
+          }}
+          onDrop={onDrop}
+        >
+          <FileUp size={32} aria-hidden="true" />
+          <p className="uploadHint">
+            {dragging
+              ? "Drop the CSV file to attach it"
+              : "Drag and drop a CSV file here, or browse"}
+          </p>
+          <label htmlFor={inputId} className="visually-hidden">
+            CSV file
+          </label>
           <input
-            aria-label="CSV file"
+            ref={fileInputRef}
+            id={inputId}
             name="csv"
             type="file"
             accept=".csv,text/csv"
-            required
+            onChange={(e) => pickFile(e.target.files?.[0])}
           />
+          {file && (
+            <div className="fileBadge" role="status">
+              <span>
+                {file.name} · {formatBytes(file.size)}
+              </span>
+              <button
+                type="button"
+                className="clearFile"
+                onClick={clearFile}
+                aria-label="Remove selected CSV file"
+              >
+                <X size={15} aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
         <small>Required columns</small>
         <code>title,description,customer_name,customer_email</code>
@@ -67,9 +153,13 @@ export function Import({ id }) {
           ticket content and contact fields identify repeats.
         </p>
         <div className="actions">
-          <button disabled={pending} className="primary">
-            Process CSV
+          <button type="submit" disabled={pending} className="primary">
+            {pending ? "Uploading…" : "Process CSV"}
           </button>
+          <a className="secondary" href="/test-tickets.csv" download="test-tickets.csv">
+            <Download size={16} aria-hidden="true" />
+            Test CSV (10 rows)
+          </a>
           <a href="/example.csv" download>
             Sample CSV
           </a>
@@ -99,11 +189,16 @@ export function Import({ id }) {
               <dt>Invalid</dt>
               <dd>{job.invalid}</dd>
             </dl>
-            {job.errors.map((e) => (
-              <p key={e.line}>
-                Line {e.line} · {e.error}
-              </p>
-            ))}
+            {!!job.errors.length && (
+              <div className="stack" aria-label="Row errors">
+                <small>Row errors ({job.errors.length})</small>
+                {job.errors.map((e) => (
+                  <p className="errorLine" key={e.line}>
+                    Line {e.line} · {e.error}
+                  </p>
+                ))}
+              </div>
+            )}
             {job.state === "complete" && (
               <>
                 <a
@@ -111,7 +206,7 @@ export function Import({ id }) {
                   href={base + "/bulk/" + id + "/download"}
                   download
                 >
-                  <Download size={18} /> Download results
+                  <Download size={18} aria-hidden="true" /> Download results
                 </a>
                 <a href="#inbox">Review inbox →</a>
               </>
@@ -132,6 +227,7 @@ export function Import({ id }) {
 export function Library() {
   const { data, error, reload } = useData("/history");
   const [q, set] = useState("");
+  const searchId = useId();
   if (!data) return <Wait error={error} reload={reload} />;
   const matches = data.filter((row) =>
     [row.title, row.category, row.id, row.description]
@@ -146,9 +242,15 @@ export function Library() {
         These fictional cases illustrate how past outcomes can inform a review.
         Open cases can match, but cannot supply a resolution.
       </p>
+      <label htmlFor={searchId} className="visually-hidden">
+        Search reference cases
+      </label>
       <input
+        id={searchId}
         type="search"
-        aria-label="Search reference cases"
+        autoCorrect="off"
+        autoCapitalize="none"
+        spellCheck={false}
         placeholder="Search by case ID, category or issue"
         value={q}
         onChange={(e) => set(e.target.value)}
@@ -173,21 +275,43 @@ export function Library() {
 }
 
 export function Categories({ catalog, reload }) {
+  const [keywordsText, setKeywordsText] = useState("");
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const baseId = useId();
+
+  const parsedKeywords = [
+    ...new Set(
+      keywordsText
+        .split(",")
+        .map((k) => k.trim())
+        .filter(Boolean),
+    ),
+  ];
+
   async function submit(e) {
     e.preventDefault();
+    if (saving) return;
     const form = e.currentTarget;
+    if (!parsedKeywords.length) {
+      setError("Enter at least one non-empty phrase.");
+      return;
+    }
     const data = Object.fromEntries(new FormData(form));
+    setSaving(true);
+    setError("");
     try {
       await send("/categories", {
         ...data,
-        keywords: data.keywords.split(","),
+        keywords: parsedKeywords,
       });
       form.reset();
-      setError("");
+      setKeywordsText("");
       reload();
-    } catch (e) {
-      setError(e.message);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
     }
   }
   return (
@@ -198,38 +322,58 @@ export function Categories({ catalog, reload }) {
           A matching phrase overrides the category and team for future
           submissions. Priority stays independent.
         </p>
-        <label>
-          Name
+        <div className="field">
+          <label htmlFor={baseId + "-name"}>Name</label>
           <input
+            id={baseId + "-name"}
             name="name"
             required
             minLength={2}
             maxLength={90}
             placeholder="Course access"
           />
-        </label>
-        <label>
-          Matching phrases
+        </div>
+        <div className="field">
+          <label htmlFor={baseId + "-keywords"}>Matching phrases</label>
           <input
+            id={baseId + "-keywords"}
             name="keywords"
             required
+            value={keywordsText}
+            onChange={(e) => {
+              setKeywordsText(e.target.value);
+              setError("");
+            }}
+            aria-describedby={baseId + "-kw-hint"}
             placeholder="course enrolment, class invitation"
           />
-        </label>
-        <label>
-          Assigned team
-          <select name="team" required>
+          <small id={baseId + "-kw-hint"}>
+            Separate multiple phrases with commas.
+          </small>
+          {!!parsedKeywords.length && (
+            <div className="chips" aria-label="Phrase preview">
+              {parsedKeywords.map((kw) => (
+                <span className="chip" key={kw}>
+                  {kw}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="field">
+          <label htmlFor={baseId + "-team"}>Assigned team</label>
+          <select id={baseId + "-team"} name="team" required>
             {catalog?.teams.map((t) => (
               <option key={t}>{t}</option>
             ))}
           </select>
-        </label>
+        </div>
         <small>
           Use specific phrases. If multiple rules match, the first category by
           name wins.
         </small>
-        <button className="primary" disabled={!catalog}>
-          Add category
+        <button type="submit" className="primary" disabled={!catalog || saving}>
+          {saving ? "Adding…" : "Add category"}
         </button>
         {error && <p role="alert">{error}</p>}
       </form>
