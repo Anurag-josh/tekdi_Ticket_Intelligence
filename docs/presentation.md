@@ -1,4 +1,4 @@
-# Relay · 17-minute technical review
+# ClearDesk · 17-minute technical review
 
 Open the running app and choose **Live demo** in the sidebar. Eight sections are available through the named controls and Next / Back. Leaving for a live workflow keeps the current section for this tab. Use the notes below to explain the design in your own words. Allow additional time for questions.
 

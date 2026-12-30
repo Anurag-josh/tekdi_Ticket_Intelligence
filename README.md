@@ -1,6 +1,6 @@
-# Relay · Support ticket intelligence
+# ClearDesk · Support ticket intelligence
 
-Relay is an individual internship project for support agents. It classifies complaints, estimates sentiment, explains impact, routes work, retrieves historical cases, suggests traceable outcomes and summarises the report. The React app includes a searchable inbox, status updates, feedback, a dashboard, CSV imports and a 17-minute technical walkthrough.
+ClearDesk is an individual internship project for support agents. It classifies complaints, estimates sentiment, explains impact, routes work, retrieves historical cases, suggests traceable outcomes and summarises the report. The React app includes a searchable inbox, status updates, feedback, a dashboard, CSV imports and a 17-minute technical walkthrough.
 
 **Use fictional data only.** This local demonstration has no login or access control. All bundled records are synthetic. No external AI account or model download is required. Internet is needed for first-time package installation. Keep this project private.
 
@@ -14,7 +14,7 @@ node --version
 bash start.sh
 ```
 
-If your default Python has a different version, run `PYTHON_BIN=python3.12 bash start.sh`. Open [Relay](http://127.0.0.1:5173) once Vite is ready. Stop with Ctrl+C. The Python environment and database persist locally. Without DATABASE_URL the database is backend/support.sqlite3. The model is fitted and cached on the first analysis in each API process.
+If your default Python has a different version, run `PYTHON_BIN=python3.12 bash start.sh`. Open [ClearDesk](http://127.0.0.1:5173) once Vite is ready. Stop with Ctrl+C. The Python environment and database persist locally. Without DATABASE_URL the database is backend/support.sqlite3. The model is fitted and cached on the first analysis in each API process.
 
 ## First five minutes
 

@@ -1,4 +1,4 @@
-# Relay · Project map
+# ClearDesk · Project map
 
 104 repository files. Paths are relative to ticketdesk/. Start with README.md and docs/Relay-Project-Guide.pdf.
 

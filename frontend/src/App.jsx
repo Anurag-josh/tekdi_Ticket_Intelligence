@@ -75,7 +75,7 @@ export default function App() {
         : links.find((x) => x[0] === key)?.[1];
 
   useEffect(() => {
-    document.title = `${title} · Relay`;
+    document.title = `${title} · ClearDesk`;
   }, [title]);
 
   return (
@@ -85,7 +85,7 @@ export default function App() {
           <span>
             <Layers3 size={22} aria-hidden="true" />
           </span>
-          Relay
+          ClearDesk
         </div>
         <small className="navlabel">Support desk</small>
         <nav aria-label="Primary">

@@ -53,7 +53,7 @@ function ArchitectureDiagram() {
         className="archSvg"
         viewBox="0 0 640 392"
         role="img"
-        aria-label="Relay system architecture: Single ticket and CSV intake flow through FastAPI and ticket_service into offline NLP, retrieval, and routing, then persist to SQLite or PostgreSQL for Agent Review and Analytics"
+        aria-label="ClearDesk system architecture: Single ticket and CSV intake flow through FastAPI and ticket_service into offline NLP, retrieval, and routing, then persist to SQLite or PostgreSQL for Agent Review and Analytics"
       >
         <defs>
           <marker
@@ -505,7 +505,7 @@ const sections = [
     points: [
       "Customer support teams have to identify the issue, assess the impact and find an owner before they can investigate.",
       "An angry request for a new theme can wait. A quiet report of a company-wide outage needs immediate attention.",
-      "Relay puts the evidence next to the recommendation and leaves the decision with the agent.",
+      "ClearDesk puts the evidence next to the recommendation and leaves the decision with the agent.",
     ],
   },
   {

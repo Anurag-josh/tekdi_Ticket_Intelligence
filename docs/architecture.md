@@ -1,7 +1,7 @@
 # 1. Solution architecture and technical design
 
 ## Problem, scope and acceptance criteria
-Support agents need to identify the issue, judge impact, locate the right owner and review earlier outcomes. Relay assists these decisions while retaining the original report and a separate record of agent feedback. It is an individual development project intended for local use with synthetic data.
+Support agents need to identify the issue, judge impact, locate the right owner and review earlier outcomes. ClearDesk assists these decisions while retaining the original report and a separate record of agent feedback. It is an individual development project intended for local use with synthetic data.
 
 A user can submit one ticket or a CSV, inspect persisted results, review matching cases, accept or reject advice, record an actual outcome and inspect a filtered dashboard. A successful recommendation must identify its source. Unknown cases can require clarification. Non-functional requirements include reproducible evaluation, consistent analysis across intake paths, validation, limited uploads, understandable predictions and separation of database and browser responsibilities.
 
